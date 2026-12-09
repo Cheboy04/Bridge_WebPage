@@ -211,22 +211,7 @@ test('T13 leaving the language group empty shows its error on every checkbox', a
   await tab.context().close();
 });
 
-// ---- Task 9: contact form (spec §3.8) ----
-test('T19 contact form checks required fields and confirms in place', async () => {
-  const tab = await open('contacto.html');
-  await tab.click('#contact-form button[type="submit"]');
-  assert.ok(await tab.locator('#contact-form').isVisible(), 'empty form stays');
-  assert.ok(await tab.locator('#contact-sent').isHidden());
-  await tab.fill('#nombre', 'Ana Prueba'); await tab.fill('#mensaje', 'Hola'); await tab.check('#consentimiento');
-  await tab.click('#contact-form button[type="submit"]');
-  assert.ok(await tab.locator('#contact-sent').isHidden(), 'needs an email or a phone to answer');
-  await tab.fill('#telefono', '+593 99 000 0000');
-  await tab.click('#contact-form button[type="submit"]');
-  assert.ok(await tab.locator('#contact-sent').isVisible(), 'confirmation shows');
-  assert.equal(await tab.evaluate(() => document.activeElement.id), 'contact-sent', 'focus moves to it');
-  assert.match(tab.url(), /\/contacto\.html$/, 'never leaves the page');
-  await tab.context().close();
-});
+// 'T19 contact form checks required fields and confirms in place' was superseded by the shared quote start (BRG-86 §3.10; remaster-r4.browser.test.mjs T13).
 
 test('T16 thank-you text follows the service; unknown values fall back', async () => {
   const text = async (query) => {

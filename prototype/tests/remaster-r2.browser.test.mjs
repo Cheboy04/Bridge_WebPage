@@ -39,7 +39,8 @@ test('decorations stay inside their section and amber stays on Tinta', async () 
       const out = [];
       // chapters clip horizontally, so check.mjs cannot see text pushed past their edge
       for (const el of document.querySelectorAll('[data-remaster-beat] :is(p, h2, h3, dd, dt, li, summary, .r2-wall-name)')) {
-        if (el.closest('[role="tablist"]') || !el.getClientRects().length || el.closest('[hidden]')) continue;
+        // BRG-86 §3.10: the testimonial row scrolls sideways by design; its other items wait off-screen inside it
+        if (el.closest('[role="tablist"], [data-r4-testimonials]') || !el.getClientRects().length || el.closest('[hidden]')) continue;
         if (el.getBoundingClientRect().right > document.documentElement.clientWidth + 1) out.push(`${el.tagName} "${el.textContent.trim().slice(0, 30)}" is clipped`);
       }
       // the halftone's disclosure must stay readable while the image moves
@@ -96,7 +97,8 @@ test('institution tabs work by keyboard', async () => {
 });
 
 test('the sheet follows the steps, and is complete at rest', async () => {
-  for (const [page, last] of [['index', '3'], ['traduccion-certificada', '4']]) {
+  // BRG-86 §3.10: Home has no process sheet any more; Certified keeps it
+  for (const [page, last] of [['traduccion-certificada', '4']]) {
     const moving = await open(page, { motion: 'no-preference' });
     const sheet = moving.locator('[data-r2-sheet]');
     await moving.locator('[data-r2-step="1"]').evaluate((el) => el.scrollIntoView({ block: 'center' }));

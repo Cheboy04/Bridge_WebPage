@@ -1,25 +1,26 @@
 <!doctype html>
-<!-- PROTOTYPE, stage A. PLACEHOLDER DATA: phone +593 2 000 0000, WhatsApp +593 99 000 0000 (wa.me/593990000000), email contacto@bridge.example (domain undecided), address "Quito, Ecuador", hours, founding year [año]. All copy is draft Spanish (usted) and must be reviewed by Bridge. -->
+<!-- PROTOTYPE, stage A. PLACEHOLDER DATA: phone +593 2 000 0000, WhatsApp +593 99 000 0000 (wa.me/593990000000), email contacto@bridge.example (domain undecided), address "Quito, Ecuador", hours, founding year [año]. Copy of the hero, video and service sections is the client's (BRG-86, 2026-12-02); the rest is draft Spanish (usted) to be reviewed by Bridge. -->
 <html lang="es">
 <head>
-<!-- @include head title="Bridge Traducciones | Traducción certificada e interpretación simultánea, desde Quito" description="Traducción certificada e interpretación simultánea, desde Quito. Documentos exactos. Voz en vivo." -->
+<!-- @include head title="Bridge Traducciones | Traducción e interpretación profesional en Ecuador" description="Más de 18 años de interpretación simultánea, traducción escrita y traducciones certificadas para empresas, instituciones y particulares, en Ecuador y con alcance internacional." -->
 <!-- BRG-81: cross-document transition between Home and Certified only (spec §3.7) -->
 <style>@view-transition { navigation: auto; }</style>
 </head>
 <body class="page-home-r1" data-remaster-page="home" data-remaster-round="r2">
 <a class="skip-link" href="#main">Saltar al contenido</a>
 <!-- @include icons -->
-<!-- @include header -->
+<!-- @include header active="inicio" -->
 
 <main id="main">
   <!-- ARRIVAL / PROMISE: message left, moving service tiles right (BRG-84 §3.3) -->
   <section class="r1-arrival bg-surface text-fg" data-remaster-beat="arrival" data-ground="white" aria-labelledby="hero-title">
     <div class="wrap r1-arrival-grid">
       <div class="r1-arrival-copy">
-        <p class="label">Bridge Traducciones · Quito</p>
-        <h1 id="hero-title" class="r1-monument"><span>Del original</span> <span>a la firma.</span></h1>
-        <p class="lead">Traducimos y certificamos sus documentos, y llevamos intérpretes, equipos y cabinas a su congreso o reunión. Dos servicios, un mismo equipo. <span class="text-muted">[mensaje principal de Bridge]</span></p>
-        <p class="r1-service-line">Traducción certificada e interpretación simultánea en Quito</p>
+        <p class="label">Bridge Traducciones · Ecuador</p>
+        <h1 id="hero-title" class="r1-monument r4-hero-title"><span>Precisión en cada palabra.</span> <span>Confianza en cada proyecto.</span></h1>
+        <p class="lead">Más de 18 años brindando soluciones profesionales de interpretación simultánea, traducción escrita y traducciones certificadas para empresas, organismos internacionales, instituciones y particulares.</p>
+        <p class="r4-hero-line">Conectamos personas, negocios y culturas con precisión, confidencialidad y excelencia profesional.</p>
+        <p class="r1-service-line">Servicios profesionales de traducción e interpretación en Ecuador, con alcance internacional.</p>
         <div class="flex flex-wrap gap-3">
           <!-- @include button label="Solicitar cotización" href="cotizacion.html" icon="arrow-right" -->
           <!-- @include button label="Ver servicios" href="#traduccion" variant="secondary" -->
@@ -33,190 +34,99 @@
     </div>
   </section>
 
-  <!-- VIDEO: text first, click-to-load player (Tinta), BRG-84 §3.4 -->
+  <!-- VIDEO: text first, click-to-load player (Tinta), BRG-84 §3.4; client copy (BRG-86 §3.2) -->
   <section class="r2-chapter sec mode-cabina" data-remaster-beat="video" data-ground="tinta" aria-labelledby="v-title">
     <div class="wrap r3-video-grid">
       <div>
         <p class="label">Video</p>
         <h2 id="v-title" class="r2-monument">Bridge en video<span class="sr-only">.</span><span class="r2-stop" aria-hidden="true"></span></h2>
-        <p class="lead r2-lead">Quiénes somos y cómo trabajamos, contado por nuestro equipo. [texto de Bridge]</p>
-        <div class="mt-8"><!-- @include button label="Solicitar cotización" href="cotizacion.html" icon="arrow-right" --></div>
+        <p class="lead r2-lead">Descubra quiénes somos, cómo trabajamos y por qué empresas, instituciones y organismos internacionales confían en Bridge para superar sus desafíos lingüísticos.</p>
+        <div class="mt-8"><!-- @include button label="Conozca Bridge" href="nosotros.html" icon="arrow-right" --></div>
       </div>
       <div class="r3-video-frame"><!-- @include video-facade id="himqflZxhNs" title="Bridge Traducciones" --></div>
     </div>
   </section>
 
-  <!-- IDIOMAS: language band with the ask path (Bruma) -->
-  <section class="r2-chapter r2-languages sec bg-raised text-fg" id="idiomas" data-remaster-beat="relevance" data-ground="bruma" aria-labelledby="lang-title-home">
-    <div class="wrap">
-      <h2 id="lang-title-home" class="r2-monument"><span class="r2-kicker">Idiomas</span>Traducimos su idioma<span class="sr-only">.</span><span class="r2-stop" aria-hidden="true"></span></h2>
-      <p class="lead r2-lead">Del español a estos idiomas, y de estos idiomas al español. [lista de ejemplo, validar con Bridge]</p>
-      <div class="r2-languages-body">
-        <!-- @include lang-band uid="home" level="3" -->
-      </div>
-      <dl class="r2-facts-line" aria-label="Respaldo">
-        <div><dt class="label">Credenciales</dt><dd>Miembro de la <span lang="en" class="[hyphens:manual]">American Translators Association</span> (ATA)</dd></div>
-        <div><dt class="label">Trayectoria</dt><dd>Desde <span class="num">[año]</span> <span class="t-small text-muted">(dato por confirmar con Bridge)</span></dd></div>
-        <div><dt class="label">Sede</dt><dd>Quito, Ecuador</dd></div>
-      </dl>
-    </div>
-  </section>
-
-  <!-- TRADUCCIÓN: active-row list (Documento) -->
+  <!-- TRADUCCIÓN ESCRITA: rows as a two-column table (Documento), BRG-86 §3.3 -->
   <section id="traduccion" class="r2-chapter r2-docproof sec bg-surface text-fg" data-remaster-beat="document-proof" data-ground="white" aria-labelledby="t-title">
     <div class="wrap">
-      <p class="label">Traducción</p>
-      <h2 id="t-title" class="r2-monument">Documentos exactos<span class="sr-only">.</span><span class="r2-stop" aria-hidden="true"></span></h2>
-      <div class="r3-docproof-grid">
-        <div>
-          <p class="lead r2-lead">Traducimos y certificamos documentos personales, académicos, corporativos y legales. Usted nos envía el original; nosotros coordinamos el resto.</p>
-          <ul class="r2-rows" data-list-object="active-rows">
-            <li class="r2-row">
-              <h3 class="r2-row-title"><a href="traduccion-certificada.html"><span class="sr-only">Traducción </span>Certificada</a></h3>
-              <div class="r2-row-detail"><p>Su documento traducido y certificado por un traductor, con la declaración de fidelidad al original.</p><p class="t-small text-muted">Plazo de entrega: [por confirmar]</p></div>
-            </li>
-            <li class="r2-row">
-              <h3 class="r2-row-title"><a href="#" title="No incluido en el prototipo"><span class="sr-only">Traducción </span>Legal</a></h3>
-              <div class="r2-row-detail"><p>Contratos, sentencias, poderes y demás documentos jurídicos, con terminología consistente en cada versión.</p><p class="t-small text-muted">Plazo de entrega: [por confirmar]</p></div>
-            </li>
-            <li class="r2-row">
-              <h3 class="r2-row-title"><a href="#" title="No incluido en el prototipo"><span class="sr-only">Traducción </span>Notariada</a></h3>
-              <div class="r2-row-detail"><p>Traducción certificada con el trámite notarial que su caso requiera. Le indicamos los pasos antes de empezar.</p><p class="t-small text-muted">Plazo de entrega: [por confirmar]</p></div>
-            </li>
-          </ul>
-        </div>
-        <!-- BRG-84: the crossing moved here from the hero; it proves this chapter's point -->
-        <div class="r1-crossing" aria-label="Ejemplo demostrativo de una traducción certificada">
-          <span class="r1-crossing-decor trail-v target" aria-hidden="true"></span>
-          <p class="r1-source"><span class="label">Original · inglés</span><span lang="en">The parties agree to the terms of this contract.</span></p>
-          <p class="r1-target"><span class="label">Traducción · español</span><span>Las partes acuerdan los términos del presente contrato.</span></p>
-          <div class="r1-signed">
-            <p class="label">Resultado demostrativo</p>
-            <p class="font-serif">Traducción firmada</p>
-            <p class="num t-small text-muted">Firma · Folio [N.º 0000] · Quito, [fecha]</p>
-            <!-- @include seal uid="home-crossing" size="104" -->
-          </div>
-        </div>
+      <p class="label">Traducción escrita</p>
+      <h2 id="t-title" class="r2-monument r4-title">Precisión en cada palabra<span class="sr-only">.</span><span class="r2-stop" aria-hidden="true"></span></h2>
+      <p class="lead r2-lead">Brindamos servicios profesionales de traducción escrita para empresas, instituciones, estudios jurídicos y particulares. Desde documentos individuales hasta proyectos de gran volumen, garantizamos precisión lingüística, rigor terminológico y confidencialidad en cada traducción.</p>
+      <ul class="r4-rows" data-list-object="active-rows">
+        <li><h3 class="r4-row-title">Corporativa y especializada</h3><p>Informes, manuales, documentación técnica, financiera, médica y empresarial.</p></li>
+        <li><h3 class="r4-row-title">Jurídica y legal</h3><p>Contratos, escrituras, sentencias, poderes y documentación legal especializada.</p></li>
+        <li><h3 class="r4-row-title"><a href="traduccion-certificada.html">Certificada</a></h3><p>Documentos personales, académicos, migratorios y oficiales.</p></li>
+        <li><h3 class="r4-row-title">Con notarización</h3><p>Gestión de notarización de traducciones según los requerimientos de cada trámite.</p></li>
+      </ul>
+      <div class="r4-callout" data-r4-callout>
+        <p class="font-bold">Soluciones para grandes proyectos.</p>
+        <p class="mt-1 text-muted">Capacidad operativa, consistencia terminológica, confidencialidad y cumplimiento de plazos.</p>
       </div>
-      <div class="mt-10"><!-- @include button label="Ver servicios de traducción" href="#" title="No incluido en el prototipo" variant="secondary" icon="arrow-right" --></div>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <!-- @include button label="Cotizar una traducción" href="cotizacion-traduccion.html" icon="arrow-right" -->
+        <!-- @include button label="Ver servicios de traducción" href="traduccion-certificada.html" variant="secondary" -->
+      </div>
     </div>
   </section>
 
-  <!-- INTERPRETACIÓN: halftone booth (Cabina) -->
+  <!-- INTERPRETACIÓN SIMULTÁNEA: a photo before each service (Cabina), BRG-86 §3.4 -->
   <section id="interpretacion" class="r2-chapter r2-cabina sec mode-cabina" data-remaster-beat="cabina-handoff" data-ground="tinta" aria-labelledby="i-title">
     <span class="r2-seam" aria-hidden="true"></span>
     <div class="wrap">
-      <p class="label">Interpretación</p>
-      <figure class="r2-booth">
-        <figcaption class="t-small text-muted">Fotografía provisional tratada como trama de puntos de la marca.</figcaption>
-        <div class="r2-booth-frame"><img src="assets/photo/cabina-halftone-800.png" srcset="assets/photo/cabina-halftone-800.png 800w, assets/photo/cabina-halftone-1600.png 1600w" sizes="(min-width:1280px) 1200px, 100vw" width="1600" height="900" loading="lazy" decoding="async" alt="Intérpretes con auriculares y micrófonos trabajando en una mesa de conferencia, dibujados con la trama de puntos de la marca"></div>
-      </figure>
-      <h2 id="i-title" class="r2-monument r2-booth-title">Voz en vivo, en la sala<span class="sr-only">.</span><span class="r2-stop" aria-hidden="true"></span></h2>
-      <p class="lead r2-lead">Interpretación simultánea y consecutiva para congresos, reuniones y audiencias, con equipos y cabinas cuando el evento lo requiere.</p>
-      <ol class="r2-numbered">
-        <li><span class="r2-num" aria-hidden="true">01</span><div><h3 class="t-h4"><a href="interpretacion-simultanea.html">Interpretación simultánea</a></h3><p class="text-muted">Interpretación en tiempo real para congresos y reuniones con varios idiomas, mediante cabinas y receptores.</p></div></li>
-        <li><span class="r2-num" aria-hidden="true">02</span><div><h3 class="t-h4"><a href="#" title="No incluido en el prototipo">Interpretación consecutiva</a></h3><p class="text-muted">El intérprete traduce tras cada intervención. Útil en reuniones, entrevistas, audiencias y visitas.</p></div></li>
-        <li><span class="r2-num" aria-hidden="true">03</span><div><h3 class="t-h4"><a href="#" title="No incluido en el prototipo">Equipos y cabinas</a></h3><p class="text-muted">Cabinas, consolas, micrófonos y receptores para su evento, con instalación y soporte técnico durante la jornada.</p></div></li>
+      <p class="label">Interpretación simultánea</p>
+      <h2 id="i-title" class="r2-monument r4-title">Comunicación sin barreras, en tiempo real<span class="sr-only">.</span><span class="r2-stop" aria-hidden="true"></span></h2>
+      <p class="lead r2-lead">Soluciones integrales de interpretación simultánea para eventos presenciales, virtuales e híbridos. Intérpretes profesionales, tecnología y equipamiento especializado.</p>
+      <ol class="r4-services">
+        <li data-r4-service>
+          <img class="r4-service-photo" src="assets/photo/cabina-halftone-800.png" width="800" height="450" loading="lazy" decoding="async" alt="Intérpretes con auriculares y micrófonos en la mesa de una conferencia, dibujados con la trama de puntos de la marca">
+          <div><h3 class="t-h4"><span class="r4-num">01</span> · Interpretación simultánea presencial</h3><p class="text-muted">Intérpretes profesionales especializados para congresos, conferencias, seminarios, reuniones corporativas, eventos gubernamentales y organismos internacionales. Comunicación en tiempo real con precisión, fluidez y rigor terminológico.</p></div>
+        </li>
+        <li data-r4-service>
+          <div class="r4-service-photo r4-photo-pending"><svg class="icon" aria-hidden="true"><use href="#i-headphones"/></svg><span>Foto pendiente</span></div>
+          <div><h3 class="t-h4"><span class="r4-num">02</span> · Interpretación simultánea remota (RSI)</h3><p class="text-muted">Interpretación profesional a distancia para reuniones virtuales, eventos híbridos, capacitaciones y proyectos de larga duración. Una alternativa flexible y eficiente que permite reducir costos logísticos sin renunciar a la calidad profesional.</p></div>
+        </li>
+        <li data-r4-service>
+          <div class="r4-service-photo r4-photo-pending"><svg class="icon" aria-hidden="true"><use href="#i-radio"/></svg><span>Foto pendiente</span></div>
+          <div><h3 class="t-h4"><span class="r4-num">03</span> · Interpretación con sistemas portátiles</h3><p class="text-muted">Soluciones inalámbricas de interpretación simultánea para actividades que requieren movilidad o espacios donde no resulta práctico instalar una cabina convencional. Ideal para visitas de campo, expediciones, recorridos industriales, visitas técnicas, bodas y eventos al aire libre.</p></div>
+        </li>
+        <li data-r4-service>
+          <img class="r4-service-photo" src="assets/photo/interpretacion-800.webp" width="800" height="482" loading="lazy" decoding="async" alt="Fila de cabinas de interpretación con rótulos de idioma y consolas, durante una conferencia">
+          <div><h3 class="t-h4"><span class="r4-num">04</span> · Equipos y soporte técnico</h3><p class="text-muted">Alquiler de cabinas de interpretación, consolas, receptores inalámbricos, sistemas portátiles y equipamiento especializado. Incluimos transporte, instalación, pruebas y soporte técnico durante el evento, según los requerimientos del servicio.</p></div>
+        </li>
       </ol>
-      <p class="t-small text-muted mt-6">Cotización según fecha, duración, idiomas y número de asistentes.</p>
-      <div class="mt-10"><!-- @include button label="Ver servicios de interpretación" href="#" title="No incluido en el prototipo" variant="secondary" icon="arrow-right" --></div>
-    </div>
-  </section>
-
-  <!-- CÓMO TRABAJAMOS: a written quote fills in as the steps pass (Bruma) -->
-  <section class="r2-chapter r2-process sec bg-raised text-fg" data-remaster-beat="proof-process" data-ground="bruma" aria-labelledby="c-title">
-    <div class="wrap">
-      <h2 id="c-title" class="r2-monument">Cómo trabajamos<span class="sr-only">.</span><span class="r2-stop" aria-hidden="true"></span></h2>
-      <p class="lead r2-lead">Una misma secuencia para un documento o para un evento.</p>
-      <div class="r2-sheet-grid" data-list-object="sticky-sheet">
-        <div class="r2-sheet-col">
-          <div class="r2-sheet" data-r2-sheet data-step="3" aria-hidden="true">
-            <p class="r2-sheet-kicker">Solicitud</p>
-            <p class="r2-sheet-title">Traducción certificada</p>
-            <dl class="r2-sheet-rows">
-              <div><dt>Original</dt><dd>Contrato, 4 páginas (PDF)</dd></div>
-              <div><dt>Idiomas</dt><dd>inglés → español</dd></div>
-            </dl>
-            <div class="r2-sheet-part" data-r2-from-step="2">
-              <p class="r2-sheet-kicker num">Cotización por escrito · Folio N.º [0000]</p>
-              <dl class="r2-sheet-rows">
-                <div><dt>Alcance</dt><dd>Documento completo</dd></div>
-                <div><dt>Plazo</dt><dd>[por confirmar]</dd></div>
-                <div><dt>Valor</dt><dd>[por confirmar]</dd></div>
-              </dl>
-            </div>
-            <div class="r2-sheet-part r2-sheet-foot" data-r2-from-step="3">
-              <p class="num">Entregado · Quito, [fecha]</p>
-              <!-- @include seal uid="home-sheet" size="88" -->
-            </div>
-          </div>
-        </div>
-        <ol class="process r2-steps">
-          <li data-r2-step="1"><span class="r2-step-num" aria-hidden="true">01</span><h3>Envíenos su solicitud</h3><p class="text-muted">Cuéntenos qué necesita: adjunte sus documentos o indíquenos fecha, lugar y combinación de idiomas del evento.</p></li>
-          <li data-r2-step="2"><span class="r2-step-num" aria-hidden="true">02</span><h3>Reciba su cotización por escrito</h3><p class="text-muted">Le respondemos con el alcance, el plazo y el valor antes de empezar. Usted confirma y nosotros programamos.</p></li>
-          <li data-r2-step="3"><span class="r2-step-num" aria-hidden="true">03</span><h3>Reciba su traducción o cuente con su equipo en sala</h3><p class="text-muted">Entregamos la traducción certificada en el formato acordado, o instalamos cabinas e intérpretes en su evento.</p></li>
-        </ol>
+      <p class="mt-8">Soluciones y cotizaciones personalizadas según la modalidad, duración, idiomas y características de cada evento.</p>
+      <div class="mt-6 flex flex-wrap gap-3">
+        <!-- @include button label="Cotizar mi evento" href="cotizacion-interpretacion.html" icon="arrow-right" -->
+        <!-- @include button label="Ver servicios de interpretación" href="interpretacion-simultanea.html" variant="secondary" -->
       </div>
+      <p class="mt-6 t-small text-muted">Fotografías provisionales. 04: <a class="link" href="https://commons.wikimedia.org/wiki/File:Interpretation_booth_at_the_2018_G7_Environment_Ministers_Meeting_in_Halifax.jpg">Indrid Cold</a>, <a class="link" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>.</p>
     </div>
   </section>
 
-  <!-- POR QUÉ BRIDGE: the one blue ground (spec §3.2) -->
-  <section class="r2-chapter r2-why sec mode-bridge" data-remaster-beat="why" data-ground="blue" aria-labelledby="w-title">
-    <span class="r2-seam" aria-hidden="true"></span>
+  <!-- ESPECIALIZACIÓN: main pair, featured languages, ask path and credentials (Bruma), BRG-86 §3.5 -->
+  <section class="r2-chapter r2-languages sec bg-raised text-fg" id="idiomas" data-remaster-beat="relevance" data-ground="bruma" aria-labelledby="lang-title-home">
     <div class="wrap">
-      <h2 id="w-title" class="r2-monument">Por qué Bridge<span class="sr-only">.</span><span class="r2-stop" aria-hidden="true"></span></h2>
-      <p class="lead r2-lead">Lo que puede comprobar antes de contratarnos.</p>
-      <!-- BRG-84: "Dos servicios, un equipo" left; the hero lead and the tiles say it -->
-      <dl class="r2-ledger r2-ledger-4 r3-ledger-3">
-        <div><dt>Membresía ATA</dt><dd>Somos miembros de la <span lang="en" class="[hyphens:manual]">American Translators Association</span> (ATA). [Alcance exacto por confirmar con Bridge.]</dd></div>
-        <div><dt>Cotización por escrito</dt><dd>Antes de empezar recibe el alcance, el plazo y el valor, para que decida con la información completa.</dd></div>
-        <div><dt>Sus archivos, protegidos</dt><dd>Los documentos que nos envía se guardan en un espacio privado y se eliminan automáticamente al cumplirse el plazo que indica nuestra política de privacidad.</dd></div>
-      </dl>
-    </div>
-  </section>
-
-  <!-- GUÍAS: editorial plates (Documento) -->
-  <section class="r2-chapter r2-guides sec bg-surface text-fg" data-remaster-beat="guides" data-ground="white" aria-labelledby="b-title">
-    <div class="wrap">
-      <h2 id="b-title" class="r2-monument">Guías para sus trámites y eventos</h2>
-      <ul class="r2-plates" data-list-object="plates">
-        <li class="r2-plate">
-          <p class="label"><span>Traducción</span> · <span class="num">[fecha de publicación]</span></p>
-          <h3><a href="blog-articulo.html">Traducción certificada, notariada y apostillada: qué pide cada trámite</a></h3>
-          <p class="text-muted">Una guía para distinguir qué tipo de traducción necesita su documento antes de presentarlo ante una notaría, un consulado o una universidad.</p>
-        </li>
-        <li class="r2-plate">
-          <p class="label"><span>Interpretación</span> · <span class="num">[fecha de publicación]</span></p>
-          <h3><a href="blog-articulo.html">Interpretación simultánea: equipos e intérpretes que necesita su evento</a></h3>
-          <p class="text-muted">Cuántos intérpretes, qué cabinas y con qué anticipación conviene reservar según la duración y el número de idiomas.</p>
-        </li>
-      </ul>
-      <a class="link mt-8 inline-flex min-h-11 items-center gap-2 font-semibold" href="blog.html">Ver todas las entradas<svg class="icon icon-20" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
-    </div>
-  </section>
-
-  <div class="r2-close mode-cabina" data-remaster-beat="close" data-ground="tinta">
-    <span class="r2-seam" aria-hidden="true"></span>
-    <!-- @include remaster-close -->
-  </div>
-
-  <!-- CONTACTO -->
-  <section class="r2-chapter sec bg-raised text-fg" data-remaster-beat="contact" data-ground="bruma" aria-labelledby="k-title">
-    <div class="wrap grid gap-y-12 lg:grid-cols-12 lg:gap-x-8">
-      <div class="lg:col-span-6">
-        <h2 id="k-title" class="r2-monument r2-monument-sm">Cuéntenos qué necesita<span class="sr-only">.</span><span class="r2-stop" aria-hidden="true"></span></h2>
-        <p class="lead mt-6">Escríbanos por WhatsApp, llámenos o solicite una cotización con sus archivos adjuntos. Le respondemos con el alcance y el plazo.</p>
+      <p class="label">Nuestra especialización</p>
+      <h2 id="lang-title-home" class="r2-monument r4-title">Especialización sin fronteras<span class="sr-only">.</span><span class="r2-stop" aria-hidden="true"></span></h2>
+      <p class="lead r2-lead">Somos especialistas en traducción e interpretación entre inglés y español. Complementamos nuestra oferta con soluciones multilingües, adaptadas a las necesidades de cada cliente y proyecto.</p>
+      <div class="r2-languages-body">
+        <!-- @include lang-band uid="home" level="3" -->
       </div>
-      <div class="lg:col-span-5 lg:col-start-8">
-        <!-- @include contact-block message="Hola%2C%20quisiera%20cotizar%20un%20servicio%20de%20Bridge%20Traducciones" -->
-      </div>
+      <!-- @include credentials -->
     </div>
   </section>
+
+  <!-- @include why-bridge -->
+  <!-- @include client-logos -->
+  <!-- @include testimonials -->
+  <!-- @include quote-start uid="home" -->
 </main>
 
 <!-- @include footer -->
 <!-- @include whatsapp message="Hola%2C%20quisiera%20cotizar%20un%20servicio%20de%20Bridge%20Traducciones" -->
 <script defer src="assets/js/remaster-r2.js"></script>
 <script defer src="assets/js/remaster-r3.js"></script>
+<script defer src="assets/js/remaster-r4.js"></script>
 </body>
 </html>

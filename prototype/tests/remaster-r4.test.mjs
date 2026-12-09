@@ -165,7 +165,7 @@ test('T12 quote start fields, steps and its three uses', () => {
       assert.ok(ctl, `${page}: ${name}`);
       assert.equal(/\srequired[\s>]/.test(ctl), req, `${page}: ${name} required=${req}`);
     }
-    const values = [...form.match(/<select[\s\S]*?<\/select>/)[0].matchAll(/<option value="([^"]*)"/g)].map((m) => m[1]);
+    const values = [...form.match(/<select[\s\S]*?<\/select>/)[0].matchAll(/<option value=['"]([^'"]*)['"]/g)].map((m) => m[1]);
     assert.deepEqual(values, ['', 'traduccion', 'interpretacion', 'otro']);
     assert.match(form, /<button[^>]*type="submit"[^>]*>Solicitar cotización/);
     assert.doesNotMatch(form.match(/<button[^>]*type="submit"[^>]*>/)[0], /disabled/, 'submit never disabled');

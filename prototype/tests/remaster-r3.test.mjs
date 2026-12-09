@@ -49,16 +49,18 @@ const languages = () => JSON.parse(read('src/assets/data/languages.json') || '{"
 const band = (html) => html.match(/<ul[^>]*data-list-object="lang-band"[^>]*>([\s\S]*?)<\/ul>/)?.[1] ?? '';
 const bandPages = ['index.html', 'traduccion-certificada.html'];
 
-test('T3 language band lists every language in languages.json once, with its native name', () => {
-  const expected = languages().filter((l) => l.code !== 'es');
-  assert.ok(expected.length > 10, 'languages.json read');
-  for (const l of expected) assert.ok(l.native, `${l.code} has a native name`);
+// BRG-86 §3.10: the band now lists the main pair and the featured languages only; remaster-r4.test.mjs T8 owns the list.
+test('T3 every language in the band comes from languages.json with its native name', () => {
+  const byCode = Object.fromEntries(languages().map((l) => [l.code, l]));
   for (const page of bandPages) {
     const html = read(`dist/${page}`);
-    const items = [...band(html).matchAll(/<li>\s*<span class="r3-lang-name">([^<]+)<\/span>\s*<span class="r3-lang-native" lang="([^"]+)"( dir="rtl")?>([^<]+)<\/span>\s*<\/li>/g)]
-      .map(([, name, lang, rtl, native]) => ({ name, lang, rtl: !!rtl, native }));
-    assert.deepEqual(items, expected.map((l) => ({ name: l.name, lang: l.code, rtl: l.dir === 'rtl', native: l.native })), page);
-    assert.ok(items.some((i) => i.lang === 'ar' && i.rtl), `${page}: Arabic is right-to-left`);
+    const items = [...band(html).matchAll(/<li>\s*<span class="r3-lang-name">([^<]+)<\/span>\s*<span class="r3-lang-native" lang="([^"]+)"( dir="rtl")?>([^<]+)<\/span>\s*<\/li>/g)];
+    assert.ok(items.length > 0, `${page}: band built`);
+    for (const [, name, lang, rtl, native] of items) {
+      const l = byCode[lang];
+      assert.ok(l, `${page}: ${lang} is in languages.json`);
+      assert.deepEqual({ name, native, rtl: !!rtl }, { name: l.name, native: l.native, rtl: l.dir === 'rtl' }, `${page}: ${lang}`);
+    }
     assert.doesNotMatch(html, /data-lc\b|data-r2-pair|sig-lang-checker/, `${page}: no pair checker left`);
   }
 });
@@ -104,7 +106,7 @@ test('T6 hero holds six distinct tiles; copies are hidden and inert', () => {
     assert.match(grounds[0], /^(?:bg-surface|bg-raised|mode-cabina|mode-bridge)$/, tag);
   }
   assert.doesNotMatch(hero, /class="r1-crossing"/, 'the crossing left the hero');
-  assert.match(chapterOf(home, 'document-proof'), /class="r1-crossing"/, 'the crossing sits in Documentos exactos');
+  // BRG-86 §3.10: the translation chapter is the client's table now; the crossing left Home
 });
 
 test('T6 photo tiles paint a halftone photo mask in the ground trail colour', () => {
@@ -131,7 +133,8 @@ test('T8 video beat follows the hero, text first and poster second', () => {
   assert.ok(video.indexOf('<h2') < video.indexOf('class="r3-video"'), 'text block comes first');
   const poster = video.slice(video.indexOf('class="r3-video"')).match(/<img\b[^>]*src="([^"]+)"/)?.[1] ?? '';
   assert.match(poster, /^assets\/photo\/video-poster-\d+\.png$/, 'poster is local');
-  assert.match(video, /\[texto de Bridge\]/, 'copy is marked as a placeholder');
+  // BRG-86 §3.10: the client wrote the video copy (remaster-r4.test.mjs T5)
+  assert.doesNotMatch(video, /\[texto de Bridge\]/, 'placeholder replaced by the client copy');
   assert.doesNotMatch(video, /<iframe/, 'no iframe before the click');
 });
 
@@ -152,14 +155,14 @@ test('T10 certified page shows three marked sample documents', () => {
 });
 
 // ---- Task 7: interpretation trims and photo (spec §3.6) ----
-test('T11 interpretation drops the comparison and FAQ, keeps the planner, links to the FAQ page', () => {
+test('T11 interpretation drops the comparison and FAQ and keeps the planner', () => {
   const page = read('dist/interpretacion-simultanea.html');
   const h2s = [...page.matchAll(/<h2\b[^>]*>([\s\S]*?)<\/h2>/g)].map(([, t]) => t);
   assert.ok(h2s.length > 0, 'page built');
   assert.ok(!h2s.some((t) => /consecutiva/i.test(t)), 'no simultaneous-vs-consecutive section');
   assert.doesNotMatch(page, /class="[^"]*\bfaq\b|<details\b/, 'no FAQ accordion');
   assert.match(page, /id="planificador"/);
-  assert.match(page, /href="preguntas-frecuentes\.html#interpretacion"/);
+  assert.doesNotMatch(page, /preguntas-frecuentes\.html/, 'BRG-86 §3.10: no FAQ page to link');
   const hero = page.match(/<img\b[^>]*fetchpriority="high"[^>]*>/)?.[0] ?? '';
   assert.match(hero, /src="assets\/photo\/interpretacion-800\.webp"/, 'hero is the new photo');
   assert.match(hero, /alt="[^"]+"/, 'hero photo has alt text');
@@ -215,18 +218,18 @@ test('T17 chooser offers a quieter third route to Contacto', () => {
 });
 
 // ---- Task 9: blog, FAQ, contact and menus (spec §3.8) ----
-const builtPages = ['index', 'traduccion-certificada', 'interpretacion-simultanea', 'cotizacion', 'cotizacion-traduccion', 'cotizacion-interpretacion', 'cotizacion-gracias', 'componentes', 'blog', 'blog-articulo', 'preguntas-frecuentes', 'contacto'];
-const menuLinks = ['blog.html', 'preguntas-frecuentes.html', 'contacto.html'];
+// BRG-86 §3.10: Blog and FAQ removed, Nosotros back; remaster-r4.test.mjs T1–T3 own the menu order
+const builtPages = ['index', 'traduccion-certificada', 'interpretacion-simultanea', 'cotizacion', 'cotizacion-traduccion', 'cotizacion-interpretacion', 'cotizacion-gracias', 'componentes', 'nosotros', 'contacto'];
+const menuLinks = ['nosotros.html', 'contacto.html'];
 const block = (html, tag) => html.match(new RegExp(`<${tag}\\b[\\s\\S]*?</${tag}>`))?.[0] ?? '';
 const navs = (html) => [...html.matchAll(/<nav\b[\s\S]*?<\/nav>/g)].map((m) => m[0]);
 
-test('T18 menus link the real pages and Nosotros is gone', () => {
+test('T18 menus link the real pages', () => {
   for (const page of builtPages) {
     const html = read(`dist/${page}.html`);
     const header = block(html, 'header'), footer = block(html, 'footer');
     assert.ok(header && footer, `${page}: header and footer built`);
     for (const [name, part] of [['header', header], ['footer', footer]]) {
-      assert.doesNotMatch(part, />\s*Nosotros\s*</, `${page} ${name}: no Nosotros`);
       for (const href of menuLinks) assert.match(part, new RegExp(`href="${href}"`), `${page} ${name}: links ${href}`);
     }
     // header menus (desktop + mobile) and the footer "Empresa" menu
@@ -234,42 +237,14 @@ test('T18 menus link the real pages and Nosotros is gone', () => {
     assert.equal(menus.length, 3, `${page}: three menus`);
     for (const nav of menus) assert.doesNotMatch(nav, /href="#"/, `${page}: no dead menu link`);
   }
-  for (const [page, label] of [['blog', 'Blog'], ['preguntas-frecuentes', 'Preguntas frecuentes'], ['contacto', 'Contacto']]) {
+  for (const [page, label] of [['nosotros', 'Nosotros'], ['contacto', 'Contacto']]) {
     const current = [...block(read(`dist/${page}.html`), 'header').matchAll(/<a\b[^>]*aria-current="page"[^>]*>([^<]+)</g)].map((m) => m[1].trim());
     assert.deepEqual(current, [label, label], `${page}: own item current in desktop and mobile menus`);
   }
 });
 
-test('T19 new pages carry their structure', () => {
-  const blog = read('dist/blog.html');
-  assert.equal((blog.match(/data-post="featured"/g) ?? []).length, 1, 'one featured post');
-  const cards = [...blog.matchAll(/<article class="r3-post-card[^"]*"[\s\S]*?<\/article>/g)].map((m) => m[0]);
-  assert.ok(cards.length >= 3, 'three or more post cards');
-  for (const c of cards) assert.match(c, /href="blog-articulo\.html"/);
-
-  const art = read('dist/blog-articulo.html');
-  const prose = art.match(/<div class="r3-prose"[\s\S]*?<!-- \/r3-prose -->/)?.[0] ?? '';
-  assert.ok(prose, 'article body found');
-  const ch = read('src/styles/remaster-r3.css').match(/\.r3-prose\s*\{[^}]*max-width:\s*([\d.]+)ch/)?.[1];
-  assert.ok(ch && Number(ch) <= 70, `.r3-prose max-width ${ch}ch ≤ 70ch`);
-  assert.equal((art.match(/<h1\b/g) ?? []).length, 1, 'one h1');
-  assert.ok((prose.match(/<h2\b/g) ?? []).length >= 2, 'two or more h2 in the body');
-  assert.match(prose, /<blockquote\b/);
-  assert.match(prose, /<figure\b/);
-  assert.match(block(art, 'main'), /<a\b[^>]*href="cotizacion\.html"/, 'quote CTA');
-  assert.match(art, /aria-labelledby="related-title"[\s\S]*?class="r3-post-card/, 'related posts');
-
-  const faq = read('dist/preguntas-frecuentes.html');
-  const groups = faq.split(/(?=<section\b)/);
-  for (const id of ['traduccion', 'interpretacion', 'cotizacion']) {
-    const g = groups.find((s) => s.startsWith('<section') && new RegExp(`^<section[^>]*\\bid="${id}"`).test(s));
-    assert.ok(g, `#${id} group`);
-    const details = (g.match(/<details\b/g) ?? []).length;
-    assert.ok(details >= 2, `#${id} has items`);
-    assert.equal((g.match(/<summary\b/g) ?? []).length, details, `#${id}: each item has a summary`);
-    if (id === 'interpretacion') assert.match(g, /<summary>[\s\S]*?[Ss]imultánea[\s\S]*?consecutiva[\s\S]*?<\/summary>/, 'simultaneous vs consecutive answer');
-  }
-
+test('T19 Contacto carries its structure', () => {
+  // BRG-86 §3.10: the blog and FAQ pages are gone (remaster-r4.test.mjs T3); Contacto keeps its structure with the quote start
   const contact = block(read('dist/contacto.html'), 'main');
   assert.match(contact, /href="tel:\+593/, 'phone');
   assert.match(contact, /href="https:\/\/wa\.me\/593/, 'WhatsApp');

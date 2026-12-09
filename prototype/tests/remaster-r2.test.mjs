@@ -21,17 +21,17 @@ const chapters = (html) => html.split(/(?=<[^>]*data-remaster-beat=")/).slice(1)
 
 const story = {
   home: [
-    ['arrival', 'white'], ['video', 'tinta'], ['relevance', 'bruma'], ['document-proof', 'white'], ['cabina-handoff', 'tinta'], // video: BRG-84 §3.9
-    ['proof-process', 'bruma'], ['why', 'blue'], ['guides', 'white'], ['close', 'tinta'], ['contact', 'bruma'],
+    // BRG-86 §3.10: the client's order; why, clients, testimonials and quote start are included components (remaster-r4.test.mjs T4 checks the built page)
+    ['arrival', 'white'], ['video', 'tinta'], ['document-proof', 'white'], ['cabina-handoff', 'tinta'], ['relevance', 'bruma'],
   ],
   certified: [
     ['arrival', 'white'], ['transformation', 'tinta'], ['fit-proof', 'white'], ['documents', 'bruma'], ['samples', 'white'], ['price', 'blue'], // samples: BRG-84 §3.5
-    ['languages', 'white'], ['faq', 'bruma'], ['related', 'white'], ['process', 'bruma'], ['close', 'tinta'], ['contact', 'white'],
+    ['languages', 'white'], ['process', 'bruma'], ['related', 'white'], ['close', 'tinta'], ['contact', 'white'], // BRG-86 §3.10: no FAQ; related after process
   ],
 };
 const listObjects = {
-  home: ['active-rows', 'sticky-sheet', 'plates'],
-  certified: ['index-tabs', 'type-wall', 'samples', 'active-rows', 'plates', 'sticky-sheet'],
+  home: ['active-rows'], // BRG-86 §3.10: no process sheet and no guides on Home
+  certified: ['index-tabs', 'type-wall', 'samples', 'sticky-sheet', 'plates'], // BRG-86 §3.10: the FAQ rows left with the FAQ
 };
 
 // WCAG 2.x relative luminance and contrast
@@ -86,7 +86,8 @@ test('every chapter heading is a monument', () => {
   for (const [name, html] of Object.entries(built())) {
     const found = chapters(html);
     assert.ok(found.length > 0, `${name} is built with chapters`);
-    for (const [beat, markup] of found.filter(([beat]) => !['arrival', 'close'].includes(beat))) {
+    // BRG-86 §3.10: clients and testimonials carry the mockup's small centred headings
+    for (const [beat, markup] of found.filter(([beat]) => !['arrival', 'close', 'clients', 'testimonials'].includes(beat))) {
       assert.match(markup, /<h2[^>]*class="[^"]*\br2-monument\b/, `${name}: ${beat}`);
     }
   }
@@ -102,11 +103,9 @@ test('list objects match the story and alternate', () => {
 
 test('Home shows the booth as a disclosed halftone', () => {
   const { home, certified } = sources;
-  assert.equal(occurrences(home, '<img'), 1, 'Home uses one image');
-  assert.match(home, /srcset="assets\/photo\/cabina-halftone-800\.png 800w, assets\/photo\/cabina-halftone-1600\.png 1600w"/);
-  assert.match(home, /<img[^>]*alt="[^"]{20,}"/);
-  assert.match(home, /<figcaption[^>]*>[^<]*trama de puntos[^<]*<\/figcaption>/);
-  assert.match(home, /<figcaption[^>]*>[^<]*provisional[^<]*<\/figcaption>/i);
+  // BRG-86 §3.10: the booth is now the photo of service 01; its alt names the dot screen and a note marks the photos provisional
+  assert.match(home, /<img[^>]*src="assets\/photo\/cabina-halftone-800\.png"[^>]*alt="[^"]*trama de puntos[^"]*"/);
+  assert.match(home, /Fotografías provisionales/);
   assert.doesNotMatch(home, /cabina-\d+\.webp/);
   assert.doesNotMatch(certified, /assets\/photo\//);
   for (const size of [800, 1600]) assert.ok(existsSync(new URL(`../src/assets/photo/cabina-halftone-${size}.png`, import.meta.url)), `${size} halftone exists`);

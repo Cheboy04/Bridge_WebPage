@@ -492,23 +492,6 @@
   color: var(--trail);
 }
 
-/* FAQ: active rows on native details; the open question is ink, the rest muted */
-.page-certified-r1 .r2-faq-rows {
-  margin-top: 3rem;
-}
-
-.page-certified-r1 .r2-faq-rows summary {
-  padding-block: 1.5rem;
-  font: 500 clamp(1.5rem, 2.6vw, 2.25rem) / 1.2 var(--font-serif);
-}
-
-.page-certified-r1 .r2-faq-rows:has(details[open]) details:not([open]) summary:not(:hover, :focus-visible) {
-  color: var(--text-muted);
-}
-
-.page-certified-r1 .r2-faq-rows .faq-a {
-  font-size: 1.0625rem;
-}
 
 @media (min-width: 40rem) {
   :is(.page-home-r1, .page-certified-r1) .r2-ledger > div {

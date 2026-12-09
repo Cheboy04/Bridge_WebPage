@@ -1,4 +1,4 @@
-<!-- params: active (traduccion|interpretacion|blog|faq|contacto), mode(documento|cabina), lockup(light|dark), uid.
+<!-- params: active (inicio|traduccion|interpretacion|nosotros|contacto), mode(documento|cabina), lockup(light|dark), uid.
      Mobile menu: Alpine, focus trap, Esc closes, focus returns to the toggle. Desktop nav from 1280px. -->
 <header class="mode-{{mode|documento}} bg-surface text-fg" x-data="{open:false,
   close(){this.open=false;this.$nextTick(()=>this.$refs.toggle.focus())},
@@ -19,11 +19,12 @@
   <div class="wrap flex items-center justify-between gap-6 py-4 xl:py-5">
     <a href="index.html" class="block shrink-0" aria-label="Bridge Traducciones, ir al inicio"><img src="assets/logo/bridge-lockup-es-{{lockup|light}}.svg" alt="" width="200" height="79" class="h-auto w-[150px] sm:w-[180px] xl:w-[200px]"></a>
     <nav aria-label="{{navlabel|Principal}}" class="hidden items-center gap-7 xl:flex">
+      <a class="nav-link" href="index.html" {{active==inicio|aria-current="page"}}>Inicio</a>
       <a class="nav-link" href="traduccion-certificada.html" {{active==traduccion|aria-current="page"}}>Traducción</a>
       <a class="nav-link" href="interpretacion-simultanea.html" {{active==interpretacion|aria-current="page"}}>Interpretación</a>
-      <a class="nav-link" href="blog.html" {{active==blog|aria-current="page"}}>Blog</a>
-      <a class="nav-link" href="preguntas-frecuentes.html" {{active==faq|aria-current="page"}}>Preguntas frecuentes</a>
+      <a class="nav-link" href="nosotros.html" {{active==nosotros|aria-current="page"}}>Nosotros</a>
       <a class="nav-link" href="contacto.html" {{active==contacto|aria-current="page"}}>Contacto</a>
+      <div class="lang-switch" data-lang-switch role="group" aria-label="Idioma"><span aria-current="true">ES</span><span aria-hidden="true">/</span><button type="button" lang="en" aria-disabled="true" title="Versión en inglés: próximamente">EN<span class="sr-only" lang="es"> (próximamente)</span></button></div>
     </nav>
     <div class="hidden xl:block"><!-- @include button label="Solicitar cotización" href="cotizacion.html" --></div>
     <button type="button" x-ref="toggle" @click="open=true" :aria-expanded="open" aria-controls="{{uid|m}}-menu" class="btn btn-secondary xl:hidden">
@@ -42,13 +43,14 @@
     <div class="wrap pb-12 pt-4">
       <nav aria-label="{{navlabel|Principal}} (móvil)">
         <ul class="grid">
+          <li><a class="flex min-h-14 items-center border-b border-line text-[length:var(--text-h4)] font-bold no-underline" href="index.html" {{active==inicio|aria-current="page"}}>Inicio</a></li>
           <li><a class="flex min-h-14 items-center border-b border-line text-[length:var(--text-h4)] font-bold no-underline" href="traduccion-certificada.html" {{active==traduccion|aria-current="page"}}>Traducción</a></li>
           <li><a class="flex min-h-14 items-center border-b border-line text-[length:var(--text-h4)] font-bold no-underline" href="interpretacion-simultanea.html" {{active==interpretacion|aria-current="page"}}>Interpretación</a></li>
-          <li><a class="flex min-h-14 items-center border-b border-line text-[length:var(--text-h4)] font-bold no-underline" href="blog.html" {{active==blog|aria-current="page"}}>Blog</a></li>
-          <li><a class="flex min-h-14 items-center border-b border-line text-[length:var(--text-h4)] font-bold no-underline" href="preguntas-frecuentes.html" {{active==faq|aria-current="page"}}>Preguntas frecuentes</a></li>
+          <li><a class="flex min-h-14 items-center border-b border-line text-[length:var(--text-h4)] font-bold no-underline" href="nosotros.html" {{active==nosotros|aria-current="page"}}>Nosotros</a></li>
           <li><a class="flex min-h-14 items-center border-b border-line text-[length:var(--text-h4)] font-bold no-underline" href="contacto.html" {{active==contacto|aria-current="page"}}>Contacto</a></li>
         </ul>
       </nav>
+      <div class="lang-switch mt-6" data-lang-switch role="group" aria-label="Idioma"><span aria-current="true">ES</span><span aria-hidden="true">/</span><button type="button" lang="en" aria-disabled="true" title="Versión en inglés: próximamente">EN<span class="sr-only" lang="es"> (próximamente)</span></button></div>
       <div class="mt-8"><!-- @include button label="Solicitar cotización" href="cotizacion.html" icon="arrow-right" --></div>
       <ul class="mt-8 grid gap-1 t-small">
         <li><a class="inline-flex min-h-11 items-center gap-3 font-semibold text-fg no-underline" href="tel:+59320000000"><svg class="icon icon-20" aria-hidden="true"><use href="#i-phone"/></svg><span class="num">+593 2 000 0000</span></a></li>

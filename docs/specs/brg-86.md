@@ -2,7 +2,7 @@
 
 > **GitHub Issues:** `BRG-86` · **Phase:** P4 design track (before the page stories port the prototype) · **Covers:** RNF-06, RNF-09
 > **Counterpart:** `BRG-87` removes Blog and FAQ from `site/`; the Laravel port stays in the P4 page stories
-> **Status:** `[x]` draft · `[x]` approved (mode C; scope confirmed by the owner 2026-12-09) · `[ ]` implemented
+> **Status:** `[x]` draft · `[x]` approved (mode C; scope confirmed by the owner 2026-12-09) · `[x]` implemented (2026-12-09; design gate with the owner)
 
 This spec turns the client's mockup, as recorded in [`r4-design.md`](../../audit/remaster-r4/decisions/r4-design.md), into a testable contract for the static reference. BRG-68 (R1), BRG-81 (R2) and BRG-84 (R3) stay in force except where §3.10 says otherwise.
 
@@ -65,7 +65,7 @@ This spec turns the client's mockup, as recorded in [`r4-design.md`](../../audit
 - Clients: `ul[data-r4-logos]` with twelve marked placeholders.
 - Testimonials: `[data-r4-testimonials]` holds at least three `figure` > `blockquote` + `figcaption` (placeholders), a horizontal scroll-snap row. `[data-r4-prev]`/`[data-r4-next]` buttons are hidden without JS; with JS each scrolls by one testimonial, and `behavior` is `instant` under reduced motion.
 
-### 3.7 Quote start (`quote-start.html`, `quote-start.js`)
+### 3.7 Quote start (`quote-start.html`, `remaster-r4.js`)
 
 - Kicker "Hablemos de su proyecto", `h2` "El primer paso para conectar.".
 - `form[data-quote-start]` built from the field components: nombre (required), empresa (optional), email, teléfono, servicio (`select`, required: `traduccion`, `interpretacion`, `otro`), detalles (optional), consentimiento (required); submit "Solicitar cotización" (never disabled).
@@ -86,6 +86,17 @@ This spec turns the client's mockup, as recorded in [`r4-design.md`](../../audit
 ### 3.10 Changes to the BRG-68 / BRG-81 / BRG-84 contract
 
 Superseded assertions are edited in the same commit as the code that supersedes them, and listed here as they are touched.
+
+- BRG-68 "only the approved two pages opt into R1": Nosotros and Contacto also take `page-home-r1` (they reuse the Home chapters).
+- BRG-68 "Home follows the approved story": the client's order, no `proof-process` or `close`; Home shows two service photos, the booth still as the halftone.
+- BRG-68 "both pages finish the story through the shared close": Certified only; Home ends on the quote start.
+- BRG-68 "built remaster keeps semantic and disclosure safeguards": the crossing decoration is asserted on Certified only.
+- BRG-81 `story.home`: the client's order up to `relevance` (the later beats are included components, checked by R4 T4 on `dist/`). `story.certified`: no `faq`; `related` moves after `process` so two white grounds never touch.
+- BRG-81 `listObjects`: Home `active-rows` only; Certified loses the FAQ's `active-rows`, and `plates` follows `sticky-sheet`.
+- BRG-81 "every chapter heading is a monument": `clients` and `testimonials` keep the mockup's small centred headings.
+- BRG-81 "Home shows the booth as a disclosed halftone": the disclosure is the photo's alt ("trama de puntos") plus the "Fotografías provisionales" note.
+- BRG-81 browser "decorations stay inside their section": text inside the testimonial row is skipped (it scrolls sideways by design). "the sheet follows the steps": Certified only.
+- BRG-84 T3: the band lists featured languages only; every item must match `languages.json` (R4 T8 owns the list). T6: the crossing left Home. T8: the video copy is the client's, no placeholder. T11: no link to the FAQ page. T18: menus link Nosotros and Contacto; Nosotros is back. T19: Contacto only (blog and FAQ pages gone); browser T19 replaced by R4 T13.
 
 ## 4. Acceptance criteria → tests
 
@@ -111,8 +122,45 @@ Runner: `node --test` (`npm test` builds first). Contract tests in `prototype/te
 
 ## 5. Implementation notes
 
-(Filled during implementation: the calls the agent took alone.)
+The calls the agent took alone (also in the design record §3):
+
+- **T1–T2:** the switch is a `div role="group"`; ES is `aria-current`, EN a `button` with `aria-disabled` and a "(próximamente)" text, 44 px targets. A `p` or `span` with `aria-label`/`aria-disabled` fails axe.
+- **T4:** Nosotros and Contacto take `page-home-r1` so the shared R2 chapter styles apply to the quote start and why Bridge without re-scoping R2.
+- **T4–T5 (hero):** one sentence per line at most 3 rem and the service line in small type, so heading, lead and button share the 1440×900 view (R3 T2 found the button at 1043 px; now 870 px). Section headings stay Literata (brand) but smaller than the R2 monuments, closer to the mockup's sentence headings.
+- **T6:** only "Certificada" links (to the certified page); the other rows have no page in the prototype, so they are plain text rather than `href="#"`. The R3 crossing left Home with the client's table.
+- **T7:** item 01 is the booth halftone (interim photo, consent held by Bridge, register #27/#28), item 04 the Commons booth row (credited under the list); 02 and 03 are "Foto pendiente" frames (register #38). The mockup's big lead photo is dropped.
+- **T8:** Mandarin becomes "Chino mandarín" (普通话) in the data and both quote forms.
+- **T12:** the test first looked for `value="…"`; the select options are written with single quotes, so the regex accepts both (ping-pong: the test was wrong, the markup was right).
+- **Removals:** CSS left unused by R4 and isolated in R3 (`.r2-booth img` band, `.r3-docproof-grid`, `.r3-ledger-3`, `.r1-crossing` margin) is deleted. The R1/R2 rules for the old Home pieces (`r1-source/target/signed`, `r2-booth`, `r2-rows`, `r2-numbered`, `r2-facts-line`, `r2-ledger-4`) share selector lists with live Certified rules; they stay (dead but harmless) and the port copies only what a page uses.
+
+**C3 (2026-12-09).** Runner: one mutation, build, run that one test, restore in `finally`. 14 mutations, 14 red, 0 survived.
+
+| Test | Mutation | Result |
+| --- | --- | --- |
+| T1 | swap Nosotros and Contacto in the desktop menu | red |
+| T2 | EN becomes a link | red |
+| T3 | restore the footer Blog link | red |
+| T4 | swap `relevance` and `document-proof` | red |
+| T5 | "Conozca Bridge" → `#` | red |
+| T6 | drop "Con notarización" | red |
+| T7 | empty the item 04 `alt` | red |
+| T8 | unfeature `zh` in the JSON | red |
+| T9 | restore the ATA line in the footer | red |
+| T10 | drop one logo placeholder | red |
+| T11 | step by two testimonials | red |
+| T12 | servicio not required | red |
+| T13 | drop the email-or-phone rule | red |
+| T14 | remove the testimonials include from Nosotros | red |
+
+**T15 gate (2026-12-09).** `npm test` 57/57. `check.mjs` on all 10 pages at 1440/390/320 with reduced motion: 0 axe violations, no overflow, 0 console errors. Its small-target list holds only the 24 px checkboxes inside 44 px labels and the native file input, the same as on `develop` (WCAG 2.5.8 minimum is 24 px).
+
+**Known limits.**
+- Client logos, testimonials, the Nosotros story and two photos are placeholders (register #38). The client-logo row renders in the site only with six or more permitted logos (`DIRECTION.md` §10).
+- Without JS the quote start POSTs to a static page (405 on the dev server), like the other prototype forms; P5 decides whether it is a third lead form.
+- EN is not live (ADR D3.9). `Settings.ata_text` now holds the ATIEC line; renaming the column is an ERD question for later.
+
 
 ## 6. Spec change log
 
+- `2026-12-09` — §3.7 script is `remaster-r4.js`; §3.10 superseded assertions; §5 notes, C3 table, T15 gate.
 - `2026-12-09` — created from the client's mockup (R4 design record).

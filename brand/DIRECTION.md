@@ -144,7 +144,7 @@ Needed (about 16): file-check (certified translation), stamp (notarial), scale (
 
 ## 8. Voice and tone
 
-**ES: usted.** The audience is notaries, lawyers, consulates and corporate buyers in Ecuador, where usted signals respect in written commercial and legal contexts, and the demo already uses "Únase". Tú would suit a consumer app, not a firm that signs certified documents. Buttons use the infinitive, which sidesteps the choice. **EN:** direct, plain, formal-neutral, no idiom.
+**ES: tú** (owner decision, 2026-12-10, BRG-89; it replaces usted). Closer and more current, still professional: no slang, no diminutives, no exclamation marks. "Envíanos el archivo", "Conoce Bridge", "Qué recibes". Buttons use the infinitive ("Solicitar cotización"), which works in either voice. **EN:** direct, plain, formal-neutral, no idiom.
 
 | Instead of | Write |
 |---|---|

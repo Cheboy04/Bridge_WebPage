@@ -31,16 +31,16 @@ for (const name of pages) for (const [w, h] of [[1440, 900], [390, 844], [320, 8
   if (sw[0] > sw[1] || errors.length || small.length || axe.violations.length) failed = true;
   await context.close();
 }
-// #5 proof: home process section with motion ALLOWED (everything above forces reduced motion), mid-scroll
+// #5 proof: Certified process section with motion ALLOWED (Home has none since BRG-86) (everything above forces reduced motion), mid-scroll
 {
   const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
   const page = await ctx.newPage();
-  await page.goto('http://localhost:4173/index.html', { waitUntil: 'networkidle' });
-  const y = await page.evaluate(() => { const r = document.querySelector('.process').getBoundingClientRect(); return Math.round(scrollY + r.top - innerHeight * 0.55); });
+  await page.goto('http://localhost:4173/traduccion-certificada.html', { waitUntil: 'networkidle' });
+  const y = await page.evaluate(() => { const r = document.querySelector('.r2-process').getBoundingClientRect(); return Math.round(scrollY + r.top - innerHeight * 0.55); });
   await page.evaluate((y) => { document.documentElement.style.scrollBehavior = 'auto'; scrollTo(0, y); }, y);
   await page.waitForTimeout(400);
-  await page.screenshot({ path: 'screens/index-process-motion-1440-v2.png' });
-  console.log('\n== motion screenshot: screens/index-process-motion-1440-v2.png (scrollY ' + y + ')');
+  await page.screenshot({ path: 'screens/certified-process-motion-1440-v2.png' });
+  console.log('\n== motion screenshot: screens/certified-process-motion-1440-v2.png (scrollY ' + y + ')');
   await ctx.close();
 }
 await browser.close(); srv.kill();

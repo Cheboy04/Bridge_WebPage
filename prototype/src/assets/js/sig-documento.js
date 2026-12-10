@@ -23,7 +23,7 @@
       };
       raf = requestAnimationFrame(step);
     };
-    const touched = () => root.setAttribute('data-touched', '');   // collapses the "Deslice" label
+    const touched = () => root.setAttribute('data-touched', '');   // collapses the "Desliza" label
     range.addEventListener('input', () => { cancel(); touched(); set(+range.value); });
     root.querySelectorAll('[data-ba-jump]').forEach((b) => b.addEventListener('click', () => { touched(); glide(+b.dataset.baJump, 600); }));
     set(+range.value);

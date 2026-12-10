@@ -15,7 +15,7 @@ The positioning line is the H1/descriptor (literal, good for search). The taglin
 
 ## 2. Modes
 
-**Documento (light)** applies to: Traducción certificada, notarial/legal, apostilla and legalization pages; Cotizar and Contacto; Nosotros; FAQ, blog, legal pages; every form, on every page. **Cabina (dark)** applies to: Interpretación simultánea, equipment, congresses and events pages, and the interpreting section on Home. The footer is Tinta in both modes and belongs to neither.
+**Documento (light)** applies to: Traducción certificada, notarial/legal, apostilla and legalization pages; Cotizar and Contacto; Nosotros; legal pages; every form, on every page. **Cabina (dark)** applies to: Interpretación simultánea, equipment, congresses and events pages, and the interpreting section on Home. The footer is Tinta in both modes and belongs to neither.
 
 **Home** gives both services equal mass: a Documento section and a Cabina section of similar height, same heading level, same CTA. Which comes first is OPEN QUESTION 3.
 
@@ -144,7 +144,7 @@ Needed (about 16): file-check (certified translation), stamp (notarial), scale (
 
 ## 8. Voice and tone
 
-**ES: usted.** The audience is notaries, lawyers, consulates and corporate buyers in Ecuador, where usted signals respect in written commercial and legal contexts, and the demo already uses "Únase". Tú would suit a consumer app, not a firm that signs certified documents. Buttons use the infinitive, which sidesteps the choice. **EN:** direct, plain, formal-neutral, no idiom.
+**ES: tú** (owner decision, 2026-12-10, BRG-89; it replaces usted). Closer and more current, still professional: no slang, no diminutives, no exclamation marks. "Envíanos el archivo", "Conoce Bridge", "Qué recibes". Buttons use the infinitive ("Solicitar cotización"), which works in either voice. **EN:** direct, plain, formal-neutral, no idiom.
 
 | Instead of | Write |
 |---|---|
@@ -170,10 +170,10 @@ Tokens: `--dur-instant 120ms`, `--dur-base 200ms`, `--dur-slow 320ms`, `--dur-tr
 
 ## 10. Trust kit
 
-- **ATA:** state it as text first ("Traductores certificados por la American Translators Association", only with names, pairs and certification numbers verifiable in the ATA directory). Show ATA's official member badge only if ATA's current usage rules permit a corporate member to do so; verify before use. The old logo PDF carries a raster ATA badge, so do not copy it into any new asset.
-- **Legal wording:** ATA certification has no legal standing in Ecuador by itself. Verify the Ecuadorian designation (for instance, perito traductor acreditado ante el Consejo de la Judicatura, notary acceptance) before writing "validez legal" anywhere.
+- **Credentials (client, 2026-12-02; BRG-86):** "ATIEC: Asociación de Traductores e Intérpretes del Ecuador" and "Certificado de competencias laborales – Ministerio del Trabajo", as text. No ATA claim anywhere: the client lists ATIEC, and the old logo PDF's raster ATA badge is not copied into any asset.
+- **Legal wording:** neither membership has legal standing for a translation by itself. Verify the Ecuadorian designation (for instance, perito traductor acreditado ante el Consejo de la Judicatura, notary acceptance) before writing "validez legal" anywhere.
 - **Certification stamp:** Documento only; placeholder spec (blue seal-ring of trail dots around a Bridge-blue disc, folio and date in Manrope); stamp design pending, not for production use. One-color Tinta for print.
-- **Years:** one figure from the facts sheet, phrased "Desde [año]" so it never goes stale.
+- **Years:** one figure from the facts sheet. The client writes "Más de 18 años"; the site computes it from `founding_year` so it never goes stale.
 - **Client logos:** only with written permission, grayscale, in a fixed-height row of at least 6; no empty "Organizaciones que confían" heading; for notarial and confidential clients, use sector descriptions instead.
 
 ## 11. Open questions for the client

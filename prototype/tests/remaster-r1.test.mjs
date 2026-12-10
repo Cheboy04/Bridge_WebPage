@@ -23,29 +23,29 @@ test('only the approved two pages opt into R1', () => {
   assert.match(certified, /<body[^>]*class="[^"]*page-certified-r1/);
   assert.match(certified, /data-remaster-page="certified"/);
 
-  for (const name of pages.filter((name) => !['index.html', 'traduccion-certificada.html'].includes(name))) {
+  // BRG-86 §3.10: Nosotros and Contacto reuse the Home chapters (quote start, why Bridge), so they opt into the Home scope
+  for (const name of pages.filter((name) => !['index.html', 'traduccion-certificada.html', 'nosotros.html', 'contacto.html'].includes(name))) {
     const source = read(`src/pages/${name}`);
     assert.doesNotMatch(source, /page-(?:home|certified)-r1|data-remaster-/, name);
   }
 });
 
 test('Home follows the approved story with one signature moment', () => {
+  // BRG-86 §3.10: the client's order (remaster-r4.test.mjs T4 owns it); no process chapter and no close on Home
   assert.ok(ordered(home, [
     'data-remaster-beat="arrival"',
-    'data-remaster-beat="relevance"',
     'data-remaster-beat="document-proof"',
     'data-remaster-beat="cabina-handoff"',
-    'data-remaster-beat="proof-process"',
-    'data-remaster-beat="close"',
+    'data-remaster-beat="relevance"',
   ]));
   // BRG-84 §3.9: the hero tiles are Home's signature moment; the crossing is a chapter element
   assert.equal(occurrences(read('src/components/hero-tiles.html'), 'data-signature-moment="home-tiles"'), 1);
   assert.equal(occurrences(home, '@include hero-tiles'), 1);
   assert.ok(home.indexOf('data-remaster-beat="document-proof"') < home.indexOf('data-remaster-beat="cabina-handoff"'));
   assert.equal(occurrences(home, '@include lang-band'), 1); // BRG-84 §3.9: the band replaces the pair checker
-  assert.equal(occurrences(home, '<img'), 1, 'Home uses the booth image once');
-  // BRG-81 §3.9: the booth is shown as the halftone since R2 (remaster-r2.test.mjs test 5 owns the detail)
-  assert.match(home, /srcset="assets\/photo\/cabina-halftone-800\.png 800w, assets\/photo\/cabina-halftone-1600\.png 1600w"/);
+  // BRG-86 §3.10: one photo per interpretation service; the booth stays the halftone (remaster-r2.test.mjs test 5)
+  assert.equal(occurrences(home, '<img'), 2, 'Home shows the two service photos');
+  assert.match(home, /src="assets\/photo\/cabina-halftone-800\.png"/);
 });
 
 test('Certified Translation is document led with one signature moment', () => {
@@ -67,10 +67,11 @@ test('Certified Translation is document led with one signature moment', () => {
   assert.doesNotMatch(css, /\.ba-(?:cert|orig|doc)[^{]*\{[^}]*animation/);
 });
 
-test('both pages finish the story through the shared close', () => {
-  assert.equal(occurrences(home, '@include remaster-close'), 1);
+// BRG-86 §3.10: Home ends on the quote start (client: a shorter page); Certified keeps the shared close.
+test('Certified finishes the story through the shared close', () => {
+  assert.equal(occurrences(home, '@include remaster-close'), 0);
   assert.equal(occurrences(certified, '@include remaster-close'), 1);
-  for (const built of [read('dist/index.html'), read('dist/traduccion-certificada.html')]) {
+  for (const built of [read('dist/traduccion-certificada.html')]) {
     assert.match(built, /data-remaster-close/);
     assert.match(built, /original[\s\S]*traducción[\s\S]*firma/i);
     assert.ok(built.indexOf('data-remaster-close') < built.indexOf('<footer'));
@@ -98,7 +99,8 @@ test('built remaster keeps semantic and disclosure safeguards', () => {
     assert.equal(occurrences(built, '<h1'), 1, name);
     assert.match(built, /<section[^>]*aria-labelledby=/, name);
     const decorations = built.match(/<[^>]*class="[^"]*r1-crossing-decor[^"]*"[^>]*>/g) ?? [];
-    assert.ok(decorations.length > 0, `${name} has crossing decoration`);
+    // BRG-86 §3.10: the crossing left Home with the client's translation table; Certified keeps it in its close
+    if (name === 'Certified') assert.ok(decorations.length > 0, `${name} has crossing decoration`);
     decorations.forEach((tag) => assert.match(tag, /aria-hidden="true"/, `${name}: ${tag}`));
     assert.doesNotMatch(built, /validez legal|resultado garantizado/i, name);
   }

@@ -335,21 +335,6 @@
   display: block;
 }
 
-.page-certified-r1 .r2-cross {
-  position: absolute;
-  top: 50%;
-  left: calc(-1 * var(--edge));
-  right: calc(-1 * var(--edge));
-  translate: 0 -50%;
-  padding: 0.4em var(--edge);
-  border-block: 1px solid var(--border-strong);
-  background: var(--surface-raised);
-  color: var(--trail);
-  font: 600 clamp(1rem, 2.2vw, 1.75rem) / 1 var(--font-sans);
-  letter-spacing: 0.02em;
-  white-space: nowrap;
-}
-
 .page-certified-r1 .r2-ba {
   margin-top: 4rem;
 }
@@ -492,23 +477,6 @@
   color: var(--trail);
 }
 
-/* FAQ: active rows on native details; the open question is ink, the rest muted */
-.page-certified-r1 .r2-faq-rows {
-  margin-top: 3rem;
-}
-
-.page-certified-r1 .r2-faq-rows summary {
-  padding-block: 1.5rem;
-  font: 500 clamp(1.5rem, 2.6vw, 2.25rem) / 1.2 var(--font-serif);
-}
-
-.page-certified-r1 .r2-faq-rows:has(details[open]) details:not([open]) summary:not(:hover, :focus-visible) {
-  color: var(--text-muted);
-}
-
-.page-certified-r1 .r2-faq-rows .faq-a {
-  font-size: 1.0625rem;
-}
 
 @media (min-width: 40rem) {
   :is(.page-home-r1, .page-certified-r1) .r2-ledger > div {
@@ -561,10 +529,6 @@
     border-bottom: 0;
   }
 
-  .page-certified-r1 .r2-evidence {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
   .page-certified-r1 .r2-fit-grid {
     grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
     gap: 4rem;
@@ -577,16 +541,6 @@
 
   .page-certified-r1 .r2-wall-target {
     text-align: right;
-  }
-}
-
-/* phones: the band sits under the monument instead of across it, so the heading stays whole at small sizes */
-@media (max-width: 63.99rem) {
-  .page-certified-r1 .r2-cross {
-    position: relative;
-    inset: auto;
-    translate: none;
-    margin: 1rem calc(-1 * var(--edge)) 0;
   }
 }
 
@@ -615,11 +569,6 @@
 @keyframes r2-draw {
   from { clip-path: inset(0 100% 0 0); }
   to { clip-path: inset(0); }
-}
-
-@keyframes r2-band {
-  from { translate: -30% -50%; }
-  to { translate: 0 -50%; }
 }
 
 @keyframes r2-drift-1 {
@@ -669,12 +618,6 @@
     }
 
     @media (min-width: 64rem) {
-      .page-certified-r1 .r2-cross {
-        animation: r2-band linear both;
-        animation-timeline: view();
-        animation-range: entry 10% cover 45%;
-      }
-
       .page-certified-r1 .r2-wall-name {
         animation: r2-slide linear both;
         animation-timeline: view();

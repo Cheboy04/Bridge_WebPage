@@ -33,13 +33,14 @@ test('decorations stay inside their section and amber stays on Tinta', async () 
     const problems = await tab.evaluate(async () => {
       const amber = '#e3a148';
       const settle = (el) => { el.scrollIntoView({ block: 'center', behavior: 'instant' }); return new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))); };
-      const shown = [...document.querySelectorAll('.r2-seam, .r2-cross, .r2-stop, [data-r2-pair], [data-r2-sheet]')]
+      const shown = [...document.querySelectorAll('.r2-seam, .r2-stop, [data-r2-pair], [data-r2-sheet]')]
         .filter((el) => getComputedStyle(el).display !== 'none');
       if (shown.length < 3) return ['fewer than three R2 decorations rendered'];
       const out = [];
       // chapters clip horizontally, so check.mjs cannot see text pushed past their edge
       for (const el of document.querySelectorAll('[data-remaster-beat] :is(p, h2, h3, dd, dt, li, summary, .r2-wall-name)')) {
-        if (el.closest('[role="tablist"]') || !el.getClientRects().length || el.closest('[hidden]')) continue;
+        // BRG-86 §3.10: the testimonial row scrolls sideways by design; its other items wait off-screen inside it
+        if (el.closest('[role="tablist"], [data-r4-testimonials]') || !el.getClientRects().length || el.closest('[hidden]')) continue;
         if (el.getBoundingClientRect().right > document.documentElement.clientWidth + 1) out.push(`${el.tagName} "${el.textContent.trim().slice(0, 30)}" is clipped`);
       }
       // the halftone's disclosure must stay readable while the image moves
@@ -96,7 +97,8 @@ test('institution tabs work by keyboard', async () => {
 });
 
 test('the sheet follows the steps, and is complete at rest', async () => {
-  for (const [page, last] of [['index', '3'], ['traduccion-certificada', '4']]) {
+  // BRG-86 §3.10: Home has no process sheet any more; Certified keeps it
+  for (const [page, last] of [['traduccion-certificada', '4']]) {
     const moving = await open(page, { motion: 'no-preference' });
     const sheet = moving.locator('[data-r2-sheet]');
     await moving.locator('[data-r2-step="1"]').evaluate((el) => el.scrollIntoView({ block: 'center' }));

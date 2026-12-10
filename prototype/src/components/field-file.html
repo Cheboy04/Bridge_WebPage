@@ -9,7 +9,7 @@
   <input class="dropzone-input sr-only" type="file" id="{{id}}" name="{{name}}" multiple accept="{{accept|.pdf,.jpg,.jpeg,.png,.docx}}" x-ref="input" @change="sync()" aria-labelledby="{{id}}-lbl" aria-describedby="{{id}}-hint {{id}}-err">
   <label for="{{id}}" class="dropzone {{state|}} {{error?|err}}" :class="{'is-drag':drag}" @dragover.prevent="drag=true" @dragleave="drag=false" @drop.prevent="drop($event)">
     <svg class="icon text-muted" aria-hidden="true"><use href="#i-upload"/></svg>
-    <span class="font-semibold">Seleccione sus archivos o arrástrelos aquí</span>
+    <span class="font-semibold">Selecciona tus archivos o arrástralos aquí</span>
     <span class="t-small text-muted">PDF, JPG, PNG o DOCX. Hasta 5 archivos de 20 MB.</span>
   </label>
   <ul class="grid" x-show="files.length" x-cloak>

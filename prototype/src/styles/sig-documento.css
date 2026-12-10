@@ -58,10 +58,10 @@
 /* muted text fails 4.5:1 on the grey "scan" sheet: use full text color there */
 .ba-orig :is(.ba-kicker, .ba-org, dt, .ba-sig-line, .ba-stampmark) { color: var(--text); }
 .ba-orig .ba-sig-line i, .ba-orig .ba-stampmark { border-color: var(--text); }
-/* desktop: text left, stage right (a document is portrait-ish; do not stretch it across 1200px) */
+/* desktop: the side column (intro, what you get, hint) stays beside the stage while it scrolls (BRG-89 §3.4);
+   a document is portrait-ish, do not stretch it across 1200px */
 @media (min-width: 64rem) and (prefers-reduced-motion: no-preference) {
   .ba[data-ready] { display: grid; grid-template-columns: 5fr 7fr; column-gap: 4rem; align-items: start; }
-  .ba[data-ready] .ba-head { grid-column: 1; grid-row: 1; }
-  .ba[data-ready] .ba-stage { grid-column: 2; grid-row: 1 / span 2; margin-top: 0; }
-  .ba[data-ready] .ba-hint { grid-column: 1; grid-row: 2; align-self: end; }
+  .ba[data-ready] .ba-side { position: sticky; top: 2rem; }
+  .ba[data-ready] .ba-stage { margin-top: 0; }
 }

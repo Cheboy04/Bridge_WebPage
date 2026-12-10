@@ -35,31 +35,31 @@
   function vContact() {
     const e = $('email').value.trim(), p = $('telefono').value.trim();
     let em = '', pm = '';
-    if (e && !emailRe.test(e)) em = 'El correo no parece válido. Revise que tenga la forma nombre@dominio.com.';
-    if (p && p.replace(/\D/g, '').length < 7) pm = 'El teléfono es muy corto. Escríbalo con código de país, por ejemplo +593 99 000 0000.';
+    if (e && !emailRe.test(e)) em = 'El correo no parece válido. Revisa que tenga la forma nombre@dominio.com.';
+    if (p && p.replace(/\D/g, '').length < 7) pm = 'El teléfono es muy corto. Escríbelo con código de país, por ejemplo +593 99 000 0000.';
     if (!e && !p && touched.has('email') && touched.has('telefono')) {
-      em = 'Indique un correo o un teléfono para poder responderle.';
-      pm = 'Indique un teléfono o un correo para poder responderle.';
+      em = 'Indica un correo o un teléfono para poder responderte.';
+      pm = 'Indica un teléfono o un correo para poder responderte.';
     }
     setError('email', em); setError('telefono', pm);
   }
   const intIn = (el, lo, hi) => /^\d+$/.test(el.value.trim()) && +el.value >= lo && +el.value <= hi;
   function vFechas() {
     const a = $('fecha').value, b = $('fecha-fin').value;
-    setError('fecha', a && a < today ? 'Esa fecha ya pasó. Elija una fecha desde hoy o déjela en blanco.' : '');
-    setError('fecha-fin', b && b < today ? 'Esa fecha ya pasó. Elija una fecha desde hoy o déjela en blanco.' : (a && b && b < a ? 'La fecha de cierre debe ser igual o posterior a la fecha del evento.' : ''));
+    setError('fecha', a && a < today ? 'Esa fecha ya pasó. Elige una fecha desde hoy o déjala en blanco.' : '');
+    setError('fecha-fin', b && b < today ? 'Esa fecha ya pasó. Elige una fecha desde hoy o déjala en blanco.' : (a && b && b < a ? 'La fecha de cierre debe ser igual o posterior a la fecha del evento.' : ''));
   }
   const V = {
-    nombre: () => setError('nombre', $('nombre').value.trim() ? '' : 'Escriba su nombre completo.'),
+    nombre: () => setError('nombre', $('nombre').value.trim() ? '' : 'Escribe tu nombre completo.'),
     email: vContact, telefono: vContact,
-    servicio: () => setError('servicio', $('servicio').value ? '' : 'Seleccione el servicio que necesita.'),
+    servicio: () => setError('servicio', $('servicio').value ? '' : 'Selecciona el servicio que necesitas.'),
     fecha: vFechas, 'fecha-fin': vFechas,
-    modalidad: () => setError('modalidad', $('modalidad').value ? '' : 'Seleccione cómo será el evento: presencial, híbrido o remoto.'),
-    duracion: () => { setError('duracion', $('duracion').value ? '' : 'Seleccione cuánto dura el evento.'); },
-    dias: () => setError('dias', $('dias-wrap').hidden || intIn($('dias'), 2, 30) ? '' : 'Indique cuántos días dura el evento, de 2 a 30.'),
-    lenguas: () => setError('lenguas', $('lenguas').querySelector('input:checked') ? '' : 'Marque al menos un idioma que necesita además del español.'),
-    asistentes: () => setError('asistentes', intIn($('asistentes'), 1, 5000) ? '' : 'Indique cuántas personas asistirán, con un número entre 1 y 5000.'),
-    consentimiento: () => setError('consentimiento', $('consentimiento').checked ? '' : 'Para enviar la solicitud debe aceptar la política de privacidad.'),
+    modalidad: () => setError('modalidad', $('modalidad').value ? '' : 'Selecciona cómo será el evento: presencial, híbrido o remoto.'),
+    duracion: () => { setError('duracion', $('duracion').value ? '' : 'Selecciona cuánto dura el evento.'); },
+    dias: () => setError('dias', $('dias-wrap').hidden || intIn($('dias'), 2, 30) ? '' : 'Indica cuántos días dura el evento, de 2 a 30.'),
+    lenguas: () => setError('lenguas', $('lenguas').querySelector('input:checked') ? '' : 'Marca al menos un idioma que necesitas además del español.'),
+    asistentes: () => setError('asistentes', intIn($('asistentes'), 1, 5000) ? '' : 'Indica cuántas personas asistirán, con un número entre 1 y 5000.'),
+    consentimiento: () => setError('consentimiento', $('consentimiento').checked ? '' : 'Para enviar la solicitud debes aceptar la política de privacidad.'),
   };
 
   function syncDays() { $('dias-wrap').hidden = $('duracion').value !== 'varios'; }
@@ -109,7 +109,7 @@
     validateAll();
     if (errors.size) { renderSummary(); summary.focus(); summary.scrollIntoView({ block: 'center' }); return; }
     summary.hidden = true;
-    submitBtn.disabled = true; submitBtn.querySelector('span').textContent = 'Enviando…'; status.textContent = 'Enviando su solicitud…';
+    submitBtn.disabled = true; submitBtn.querySelector('span').textContent = 'Enviando…'; status.textContent = 'Enviando tu solicitud…';
     setTimeout(() => { location.href = 'cotizacion-gracias.html?servicio=interpretacion'; }, 700);
   });
   summary.addEventListener('click', (e) => {
@@ -125,7 +125,7 @@
     syncDays();
     ['email', 'telefono'].forEach((id) => touched.add(id));
     errors.clear();
-    setError('nombre', 'Escriba su nombre completo.');
+    setError('nombre', 'Escribe tu nombre completo.');
     vContact(); V.servicio(); vFechas(); V.dias(); V.asistentes(); V.lenguas(); V.consentimiento();
     renderSummary();
   }

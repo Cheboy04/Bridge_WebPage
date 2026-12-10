@@ -1,0 +1,6 @@
+<!-- one FAQ item (BRG-89 §3.5; restored from R3, e27f32f). params: q, a, open(opt). Wrap items in <div class="faq">.
+     build.mjs writes the page's FAQPage JSON-LD from the items marked data-faq, so the visible text and the data never drift. -->
+<details data-faq {{open?|open}}>
+  <summary><span>{{q}}</span><svg class="icon" aria-hidden="true"><use href="#i-chevron-down"/></svg></summary>
+  <div class="faq-a"><p>{{a}}</p></div>
+</details>

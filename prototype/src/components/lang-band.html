@@ -1,18 +1,10 @@
-<!-- Language band (BRG-86 §3.5, from the client's mockup). params: uid (unique per page), level (heading level, default 3).
+<!-- Language band (BRG-86 §3.5, from the client's mockup). params: uid (unique per page), level (heading level, default 3),
+     pair (1 = the main pair first; Home shows it in the section head instead, BRG-89 §3.1).
      Main pair, then the languages marked "featured" in assets/data/languages.json other than es/en (static copy; T8 keeps it in sync).
      Complete without JS. -->
 <div class="r3-lang-band">
-  <div class="r4-main-pair mode-cabina" data-r4-main-pair>
-    <p class="r4-main-pair-label">Nuestra principal especialización</p>
-    <p class="r4-main-pair-langs">
-      <span><span class="r4-main-pair-name" lang="en">English</span><span class="r4-main-pair-sub">Inglés</span></span>
-      <svg class="icon r4-main-pair-arrows" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h15m-4-4 4 4-4 4M20 16H5m4-4-4 4 4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      <span class="sr-only">y</span>
-      <span><span class="r4-main-pair-name">Español</span><span class="r4-main-pair-sub" lang="en">Spanish</span></span>
-    </p>
-    <p class="r4-main-pair-services">Traducción profesional · Interpretación simultánea · Traducciones certificadas</p>
-  </div>
-  <h{{level|3}} class="t-h4 mt-10">Ampliamos sus posibilidades de comunicación.</h{{level|3}}>
+  {{pair==1|<!-- @include main-pair -->}}
+  <h{{level|3}} class="t-h4 mt-10">Ampliamos tus posibilidades de comunicación.</h{{level|3}}>
   <ul class="r3-lang-list" data-list-object="lang-band" aria-label="Otros idiomas que traducimos desde y hacia el español">
     <li><span class="r3-lang-name">Portugués</span><span class="r3-lang-native" lang="pt">Português</span></li>
     <li><span class="r3-lang-name">Francés</span><span class="r3-lang-native" lang="fr">Français</span></li>
@@ -21,7 +13,7 @@
     <li><span class="r3-lang-name">Chino mandarín</span><span class="r3-lang-native" lang="zh">普通话</span></li>
   </ul>
   <div class="r3-lang-ask" role="group" aria-labelledby="lang-ask-{{uid}}">
-    <h{{level|3}} id="lang-ask-{{uid}}" class="t-h4">¿Necesita otro idioma?</h{{level|3}}>
+    <h{{level|3}} id="lang-ask-{{uid}}" class="t-h4">¿Necesitas otro idioma?</h{{level|3}}>
     <p class="text-muted">A través de nuestra red de profesionales y equipos aliados, podemos gestionar proyectos en otros idiomas, de acuerdo con los requerimientos específicos de cada cliente.</p>
     <div class="flex flex-wrap gap-3">
       <a class="btn btn-primary" data-lang-ask="quote" href="cotizacion-traduccion.html?idioma=otro">Consultar disponibilidad<svg class="icon icon-20 icon-go" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>

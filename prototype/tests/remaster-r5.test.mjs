@@ -72,10 +72,10 @@ test('T6 the four rows are links with tags and the right targets', () => {
   const items = [...rows.matchAll(/<li>\s*(<a\b[\s\S]*?<\/a>)\s*<\/li>/g)].map((m) => m[1]);
   assert.equal(items.length, 4, 'each row is one link');
   const want = [
-    ['Corporativa y especializada', 'cotizacion-traduccion.html?servicio=corporativa'],
+    ['Corporativa y especializada', 'cotizacion-traduccion.html?servicio=escrita'],
     ['Jurídica y legal', 'cotizacion-traduccion.html?servicio=legal'],
     ['Certificada', 'traduccion-certificada.html'],
-    ['Con notarización', 'cotizacion-traduccion.html?servicio=notarizacion'],
+    ['Con notarización', 'cotizacion-traduccion.html?servicio=certificada&amp;notarizacion=1'],
   ];
   items.forEach((a, i) => {
     assert.match(a, /^<a class="r5-row"/);
@@ -83,8 +83,11 @@ test('T6 the four rows are links with tags and the right targets', () => {
     assert.equal(text(a.match(/<h3[\s\S]*?<\/h3>/)[0]), want[i][0]);
     assert.ok((element(a, /<ul class="r5-tags"/).match(/<li\b/g) ?? []).length >= 2, `${want[i][0]}: tags`);
   });
-  const select = read('dist/cotizacion-traduccion.html').match(/<select[^>]*name="servicio"[\s\S]*?<\/select>/)[0];
-  for (const v of ['corporativa', 'legal', 'notarizacion']) assert.match(select, new RegExp(`value=['"]${v}['"]`), `form offers ${v}`);
+  // the targets exist in the form: the service values, and notarisation as the add-on checkbox (BRG-84 T14 keeps it out of the services)
+  const form = read('dist/cotizacion-traduccion.html');
+  const select = form.match(/<select[^>]*name="servicio"[\s\S]*?<\/select>/)[0];
+  for (const v of ['escrita', 'legal', 'certificada']) assert.match(select, new RegExp(`value=['"]${v}['"]`), `form offers ${v}`);
+  assert.match(form, /id="need-not"/, 'notarisation checkbox'); // the prefill itself: browser T6
 });
 
 test('T7 the large-projects band sits on Tinta with four points', () => {
@@ -158,15 +161,17 @@ test('T11 FAQPage JSON-LD matches the visible items; Organization on every page'
 
 test('T12 the site speaks tú, in pages and scripts', () => {
   const forms = [
+    // "su idioma" is left out: the attendees' language is third person (read one by one, spec §3.6)
     'usted', 'ustedes', 'Usted',
     'Escríbanos', 'escríbanos', 'Llámenos', 'llámenos', 'Visítenos', 'visítenos', 'Envíenos', 'envíenoslo', 'Envíe', 'Cuéntenos', 'Conozca', 'Descubra', 'Deslice', 'Arrastre',
-    'Indique', 'Adjunte', 'Seleccione', 'Marque', 'Compruebe', 'compruebe', 'Consúltenos', 'consúltenos', 'Comprímalo', 'Escriba', 'Solicite', 'solicite', 'Reciba', 'Cuente', 'Arme', 'Elija', 'Prefiere',
+    'Indique', 'Adjunte', 'Compare', 'Seleccione', 'Marque', 'Compruebe', 'compruebe', 'Consúltenos', 'consúltenos', 'Comprímalo', 'Escriba', 'Solicite', 'solicite', 'Reciba', 'Cuente', 'Arme', 'Elija', 'Prefiere',
     'le respondemos', 'Le respondemos', 'le indicamos', 'Le indicamos', 'le confirmamos', 'le enviamos', 'le ayudará', 'le orientamos', 'le pediremos', 'le piden', 'le pida',
-    'su documento', 'su evento', 'su traducción', 'su cotización', 'su proyecto', 'sus archivos', 'Sus archivos', 'su idioma', 'su nombre', 'Su nombre', 'su caso', 'su combinación', 'su solicitud', 'su información', 'sus servicios', 'Necesita', 'necesita',
+    'su documento', 'su evento', 'su traducción', 'su cotización', 'su proyecto', 'sus archivos', 'Sus archivos', 'su nombre', 'Su nombre', 'su caso', 'su combinación', 'su solicitud', 'su información', 'sus servicios', 'Necesita', 'necesita',
   ];
   const re = new RegExp(`(?<!\\p{L})(?:${forms.join('|')})(?!\\p{L})`, 'gu');
   const sources = [
-    ...sitePages().map((p) => [p, read(`dist/${p}`).replace(/<style[\s\S]*?<\/style>/g, '').replace(/text=([^"&]+)/g, (_, t) => `text=${decodeURIComponent(t)}`)]),
+    // form field names (name="necesita[]") are the form's API, not the voice
+    ...sitePages().map((p) => [p, read(`dist/${p}`).replace(/<style[\s\S]*?<\/style>/g, '').replace(/\sname="[^"]*"/g, '').replace(/text=([^"&]+)/g, (_, t) => `text=${decodeURIComponent(t)}`)]),
     ...readdirSync(path('src/assets/js')).map((f) => [f, read(`src/assets/js/${f}`)]),
     ['languages.json', read('src/assets/data/languages.json')],
   ];

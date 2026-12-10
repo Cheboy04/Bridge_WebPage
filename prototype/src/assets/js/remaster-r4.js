@@ -23,7 +23,7 @@
     form.addEventListener('submit', (e) => {
       e.preventDefault();
       const email = form.elements.email, tel = form.elements.telefono;
-      email.setCustomValidity(email.value.trim() || tel.value.trim() ? '' : 'Indique un correo o un teléfono para responderle.');
+      email.setCustomValidity(email.value.trim() || tel.value.trim() ? '' : 'Indica un correo o un teléfono para responderte.');
       if (!form.reportValidity()) return;
       const sent = form.parentElement.querySelector('[data-quote-start-sent]');
       form.hidden = true;

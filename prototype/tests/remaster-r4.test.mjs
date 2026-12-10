@@ -51,11 +51,11 @@ test('T2 language switch shows ES current and EN not live', () => {
 
 test('T3 Blog and FAQ are gone from every built page', () => {
   for (const f of ['blog.html', 'blog-articulo.html', 'preguntas-frecuentes.html']) assert.ok(!existsSync(path(`dist/${f}`)), `${f} not built`);
-  for (const f of ['post-card', 'faq-accordion']) assert.ok(!existsSync(path(`src/components/${f}.html`)), `${f} component removed`);
+  // BRG-89 §3.8: faq-accordion and .faq return as per-service blocks (R5 T10); the FAQ page and its links stay gone
+  assert.ok(!existsSync(path('src/components/post-card.html')), 'post-card component removed');
   for (const page of builtPages()) {
     const html = read(`dist/${page}`);
     assert.doesNotMatch(html, /href="(?:blog|blog-articulo|preguntas-frecuentes)\.html/, `${page}: no Blog/FAQ link`);
-    assert.doesNotMatch(html, /class="[^"]*\bfaq\b|data-remaster-beat="faq"/, `${page}: no FAQ block`);
   }
 });
 
@@ -73,8 +73,8 @@ test('T5 hero and video carry the client copy and calls', () => {
   assert.match(hero, /Conectamos personas, negocios y culturas/);
   const video = beat(html, 'video');
   assert.match(text(video), /Bridge en video\./);
-  assert.match(text(video), /Descubra quiénes somos/);
-  assert.match(video, /<a[^>]*class="btn[^"]*"[^>]*href="nosotros\.html"[^>]*>Conozca Bridge/, 'Conozca Bridge button leads to Nosotros');
+  assert.match(text(video), /Descubre quiénes somos/); // BRG-89 §3.8: tú
+  assert.match(video, /<a[^>]*class="btn[^"]*"[^>]*href="nosotros\.html"[^>]*>Conoce Bridge/, 'Conoce Bridge button leads to Nosotros');
 });
 
 test('T6 translation beat has four rows, the callout and real links', () => {
@@ -118,7 +118,9 @@ test('T8 language band shows the main pair and the featured list', () => {
   assert.deepEqual(featured.map((l) => l.code).sort(), ['de', 'fr', 'it', 'pt', 'zh']);
   for (const page of ['index', 'traduccion-certificada']) {
     const band = read(`dist/${page}.html`).match(/<div class="r3-lang-band"[\s\S]*?data-lang-ask="quote"/)?.[0] ?? '';
-    assert.match(band, /data-r4-main-pair[\s\S]*?lang="en"[^>]*>English[\s\S]*?Español/, `${page}: main pair`);
+    // BRG-89 §3.8: on Home the main pair sits in the Especialización head (R5 T3)
+    const pairIn = page === 'index' ? beat(read('dist/index.html'), 'relevance') : band;
+    assert.match(pairIn, /data-r4-main-pair[\s\S]*?lang="en"[^>]*>English[\s\S]*?Español/, `${page}: main pair`);
     const list = band.match(/data-list-object="lang-band"[\s\S]*?<\/ul>/)?.[0] ?? '';
     for (const l of featured) {
       assert.equal((list.match(new RegExp(`lang="${l.code}"`, 'g')) ?? []).length, 1, `${page}: ${l.code} once`);
@@ -159,7 +161,7 @@ test('T12 quote start fields, steps and its three uses', () => {
     const html = read(`dist/${page}.html`);
     const form = html.match(/<form[^>]*data-quote-start[\s\S]*?<\/form>/)?.[0] ?? '';
     assert.ok(form, `${page}: quote start form`);
-    assert.match(text(html), /Hablemos de su proyecto El primer paso para conectar\./, `${page}: heading`);
+    assert.match(text(html), /Hablemos de tu proyecto El primer paso para conectar\./, `${page}: heading`);
     for (const [name, req] of [['nombre', true], ['empresa', false], ['email', false], ['telefono', false], ['servicio', true], ['detalles', false], ['consentimiento', true]]) {
       const ctl = form.match(new RegExp(`<(?:input|select|textarea)[^>]*name="${name}"[^>]*>`))?.[0];
       assert.ok(ctl, `${page}: ${name}`);

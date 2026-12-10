@@ -221,12 +221,13 @@ test('T16 thank-you text follows the service; unknown values fall back', async (
     return out;
   };
   const ev = await text('?servicio=interpretacion');
-  assert.match(ev.body, /su evento/); assert.doesNotMatch(ev.body, /documentos que adjuntó/);
+  // BRG-89 §3.8: tú
+  assert.match(ev.body, /tu evento/); assert.doesNotMatch(ev.body, /documentos que adjuntaste/);
   const tr = await text('?servicio=traduccion');
   assert.match(tr.body, /documentos/);
   const generic = await text('');
   const hostile = await text('?servicio=%3Cimg%20src%3Dx%3E');
   assert.equal(hostile.body, generic.body, 'unknown value shows the generic text');
   assert.equal(hostile.imgs, generic.imgs, 'no markup injected');
-  assert.doesNotMatch(generic.body, /documentos que adjuntó|su evento/, 'generic text names neither service');
+  assert.doesNotMatch(generic.body, /documentos que adjuntaste|tu evento/, 'generic text names neither service');
 });

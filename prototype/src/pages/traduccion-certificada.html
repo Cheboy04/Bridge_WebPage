@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- PROTOTYPE, stage B1. Documento mode. URL in production: /traduccion/certificada. PLACEHOLDER DATA: phone +593 2 000 0000, WhatsApp +593 99 000 0000, email contacto@bridge.example. All copy is draft Spanish (usted). Anything marked [validar con Bridge] is a legal or factual claim that Bridge must confirm before launch; [por confirmar] marks missing data. -->
+<!-- PROTOTYPE, stage B1. Documento mode. URL in production: /traduccion/certificada. PLACEHOLDER DATA: phone +593 2 000 0000, WhatsApp +593 99 000 0000, email contacto@bridge.example. All copy is draft Spanish (tú, BRG-89). Anything marked [validar con Bridge] is a legal or factual claim that Bridge must confirm before launch; [por confirmar] marks missing data. -->
 <html lang="es">
 <head>
 <!-- @include head title="Traducción certificada | Bridge Traducciones (prototipo)" description="Traducción certificada de documentos para notarías, consulados, universidades y trámites migratorios, desde Quito." -->
@@ -17,25 +17,25 @@
     <div class="wrap r1-certified-arrival-grid grid gap-y-12 pb-16 pt-6 lg:grid-cols-12 lg:gap-x-8 lg:pb-28 lg:pt-8">
       <div class="r1-certified-arrival-copy lg:col-span-7">
         <!-- @include breadcrumb parent="Traducción" parent_href="#" parent_note="No incluido en el prototipo" current="Traducción certificada" -->
-        <h1 id="h-title" class="r1-certified-title mt-8 t-display">Traducción certificada de sus documentos</h1>
-        <p class="lead mt-6">Traducimos su documento y lo entregamos con una declaración firmada de que la traducción es fiel al original. Usted nos envía el archivo; nosotros coordinamos el resto.</p>
+        <h1 id="h-title" class="r1-certified-title mt-8 t-display">Traducción certificada de tus documentos</h1>
+        <p class="lead mt-6">Traducimos tu documento y lo entregamos con una declaración firmada de que la traducción es fiel al original. Tú nos envías el archivo; nosotros coordinamos el resto.</p>
         <div class="mt-10 flex flex-wrap gap-3">
           <!-- @include button label="Cotizar una traducción" href="cotizacion-traduccion.html" icon="arrow-right" -->
-          <!-- @include button label="Qué recibe" href="#recibe" variant="secondary" -->
+          <!-- @include button label="Qué recibes" href="#recibe" variant="secondary" -->
         </div>
+        <h2 id="sum-title" class="sr-only">En resumen</h2>
+        <dl class="r5-summary" data-r5-summary>
+          <div><dt>Cotización</dt><dd>Por escrito, antes de empezar.</dd></div>
+          <div><dt>Plazo de entrega</dt><dd>[por confirmar]</dd></div>
+          <div><dt>Entrega</dt><dd>Digital o en físico.</dd></div>
+        </dl>
       </div>
-      <div class="r1-certified-sheet lg:col-span-4 lg:col-start-9 lg:mt-14" role="group" aria-labelledby="fact-title">
+      <div class="r1-certified-sheet lg:col-span-4 lg:col-start-9 lg:mt-16" role="group" aria-labelledby="sheet-title">
         <span class="r1-crossing-decor trail-h" aria-hidden="true"></span>
         <div class="r1-certified-sheet-inner border-t border-line pt-6 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0">
-          <p class="label">Muestra demostrativa</p>
+          <p id="sheet-title" class="label">Muestra demostrativa</p>
           <p class="r1-certified-sheet-source mt-5" lang="en">Original · Birth certificate</p>
           <p class="r1-certified-sheet-target mt-2">Traducción · Partida de nacimiento</p>
-          <h2 id="fact-title" class="t-h4 !font-sans mt-8 border-t border-line pt-6">En resumen</h2>
-          <dl class="mt-5 grid gap-5">
-            <div><dt class="t-small font-semibold text-muted">Cotización</dt><dd class="mt-1">Por escrito, antes de empezar.</dd></div>
-            <div><dt class="t-small font-semibold text-muted">Plazo de entrega</dt><dd class="mt-1">[por confirmar]</dd></div>
-            <div><dt class="t-small font-semibold text-muted">Entrega</dt><dd class="mt-1">Digital o en físico.</dd></div>
-          </dl>
           <div class="r1-certified-seal mt-8">
             <!-- @include seal uid="cert-arrival" size="128" -->
           </div>
@@ -51,16 +51,10 @@
     <div class="wrap">
       <div class="r2-crossed">
         <h2 id="fiel-title" class="r2-monument"><span>Fiel al</span> <span>original<span class="sr-only">.</span><span class="r2-stop" aria-hidden="true"></span></span></h2>
-        <p class="r2-cross" lang="en" aria-hidden="true">Faithful to the original.</p>
       </div>
       <div class="r2-ba" data-signature-moment="certified-before-after">
-        <!-- @include sig-before-after uid="doc" level="3" -->
+        <!-- @include sig-before-after uid="doc" level="3" evidence="1" -->
       </div>
-      <ul class="r2-evidence" aria-label="Qué recibe">
-        <li><svg class="icon icon-20 shrink-0 text-muted" aria-hidden="true"><use href="#i-check"/></svg>La traducción de todo el documento, incluidos sellos, firmas y anotaciones.</li>
-        <li><svg class="icon icon-20 shrink-0 text-muted" aria-hidden="true"><use href="#i-check"/></svg>La declaración de fidelidad firmada por el traductor.</li>
-        <li><svg class="icon icon-20 shrink-0 text-muted" aria-hidden="true"><use href="#i-check"/></svg>El sello de certificación de Bridge. [formato final por definir]</li>
-      </ul>
     </div>
   </section>
 
@@ -71,7 +65,7 @@
       <div class="r2-fit-grid">
         <div>
           <p class="lead">Una traducción certificada es la traducción completa de un documento, acompañada de una declaración del traductor que confirma que es fiel al original.</p>
-          <p class="measure hy mt-6">Suele solicitarse cuando un documento emitido en un idioma debe presentarse ante una institución que trabaja en otro. Cada institución define sus propios requisitos, por eso conviene consultar primero qué le piden a usted.</p>
+          <p class="measure hy mt-6">Suele solicitarse cuando un documento emitido en un idioma debe presentarse ante una institución que trabaja en otro. Cada institución define sus propios requisitos, por eso conviene consultar primero qué te piden.</p>
         </div>
         <div class="r2-tabs" data-r2-tabs data-list-object="index-tabs">
           <div class="r2-tablist" data-r2-tablist aria-label="Instituciones que suelen pedirla" hidden>
@@ -98,7 +92,7 @@
           </div>
         </div>
       </div>
-      <p class="mt-10 max-w-[60ch] text-muted">La aceptación final de una traducción depende de la institución que la recibe. Antes de empezar le indicamos si su caso requiere pasos adicionales, como un trámite notarial o una apostilla. [validar con Bridge]</p>
+      <p class="mt-10 max-w-[60ch] text-muted">La aceptación final de una traducción depende de la institución que la recibe. Antes de empezar te indicamos si tu caso requiere pasos adicionales, como un trámite notarial o una apostilla. [validar con Bridge]</p>
     </div>
   </section>
 
@@ -116,16 +110,18 @@
         <li><span class="r2-wall-name">Estados financieros</span><span class="r2-wall-target" lang="pt">Demonstrações financeiras <i aria-hidden="true">···</i></span></li>
         <li><span class="r2-wall-name">Contrato</span><span class="r2-wall-target" lang="fr">Contrat <i aria-hidden="true">···</i></span></li>
       </ul>
-      <p class="t-small text-muted mt-4">Los idiomas de destino son ejemplos; compruebe su combinación más abajo. [validar con Bridge]</p>
-      <p class="lead mt-10">También actas de matrimonio, defunción y grado, programas de estudio, balances, estatutos, resoluciones, historiales médicos e informes clínicos. Si el suyo no está en la lista, envíenoslo igual: lo revisamos y le confirmamos si podemos traducirlo.</p>
+      <p class="t-small text-muted mt-4">Los idiomas de destino son ejemplos; comprueba tu combinación más abajo. [validar con Bridge]</p>
+      <p class="lead mt-10">También actas de matrimonio, defunción y grado, programas de estudio, balances, estatutos, resoluciones, historiales médicos e informes clínicos. Si el tuyo no está en la lista, envíanoslo igual: lo revisamos y te confirmamos si podemos traducirlo.</p>
     </div>
   </section>
 
   <!-- MUESTRAS: three anonymised sample sheets (BRG-84 §3.5, register #34) -->
   <section class="r2-chapter r3-samples sec bg-surface text-fg" data-remaster-beat="samples" data-ground="white" aria-labelledby="m-title">
     <div class="wrap">
-      <h2 id="m-title" class="r2-monument"><span class="r2-kicker">Muestras</span>Así se ve su traducción<span class="sr-only">.</span><span class="r2-stop" aria-hidden="true"></span></h2>
-      <p class="lead r2-lead">Cada página lleva la declaración del traductor, el sello y la fecha. Los datos personales de estas muestras están ocultos.</p>
+      <div class="r5-head" data-r5-head>
+        <div class="r5-head-title"><h2 id="m-title" class="r2-monument"><span class="r2-kicker">Muestras</span>Así se ve tu traducción<span class="sr-only">.</span><span class="r2-stop" aria-hidden="true"></span></h2></div>
+        <div class="r5-head-side"><p class="lead">Cada página lleva la declaración del traductor, el sello y la fecha. Los datos personales de estas muestras están ocultos.</p></div>
+      </div>
       <div class="r3-samples-grid" data-list-object="samples">
         <!-- @include certified-sample uid="sample-birth" lang="en" kind="Certified translation · Spanish → English" title="Birth certificate" r1k="Name" r1v="[Nombre Apellido]" r2k="Date of birth" r2v="[fecha]" caption="Partida de nacimiento, español → inglés." -->
         <!-- @include certified-sample uid="sample-diploma" lang="fr" kind="Traduction certifiée · espagnol → français" title="Diplôme universitaire" r1k="Titulaire" r1v="[Nombre Apellido]" r2k="Diplôme" r2v="[título]" caption="Título universitario, español → francés." -->
@@ -138,9 +134,13 @@
   <section class="r2-chapter r2-price sec mode-bridge" data-remaster-beat="price" data-ground="blue" aria-labelledby="pz-title">
     <span class="r2-seam" aria-hidden="true"></span>
     <div class="wrap">
-      <p class="label">Plazo y valor</p>
-      <h2 id="pz-title" class="r2-monument">Sin tarifa única<span class="sr-only">.</span><span class="r2-stop" aria-hidden="true"></span></h2>
-      <p class="lead r2-lead">Depende de su documento. Se la confirmamos por escrito antes de empezar.</p>
+      <div class="r5-head" data-r5-head>
+        <div class="r5-head-title">
+          <p class="label">Plazo y valor</p>
+          <h2 id="pz-title" class="r2-monument">Sin tarifa única<span class="sr-only">.</span><span class="r2-stop" aria-hidden="true"></span></h2>
+        </div>
+        <div class="r5-head-side"><p class="lead">Depende de tu documento. Te la confirmamos por escrito antes de empezar.</p></div>
+      </div>
       <dl class="r2-ledger">
         <div><dt>Extensión</dt><dd>Cantidad de páginas o de palabras del documento.</dd></div>
         <div><dt>Idiomas</dt><dd>Algunas combinaciones requieren más tiempo.</dd></div>
@@ -155,10 +155,12 @@
   <!-- IDIOMAS: language band with the ask path; list mirrors the CMS Language model -->
   <section class="r2-chapter r2-languages sec bg-surface text-fg" id="idiomas" data-remaster-beat="languages" data-ground="white" aria-labelledby="lang-title-cert">
     <div class="wrap">
-      <h2 id="lang-title-cert" class="r2-monument"><span class="r2-kicker">Idiomas</span>Traducimos su idioma<span class="sr-only">.</span><span class="r2-stop" aria-hidden="true"></span></h2>
-      <p class="lead r2-lead">Del español a estos idiomas, y de estos idiomas al español. [lista de ejemplo, validar con Bridge]</p>
+      <div class="r5-head" data-r5-head>
+        <div class="r5-head-title"><h2 id="lang-title-cert" class="r2-monument"><span class="r2-kicker">Idiomas</span>Traducimos tu idioma<span class="sr-only">.</span><span class="r2-stop" aria-hidden="true"></span></h2></div>
+        <div class="r5-head-side"><p class="lead">Del español a estos idiomas, y de estos idiomas al español. [lista de ejemplo, validar con Bridge]</p></div>
+      </div>
       <div class="r2-languages-body">
-        <!-- @include lang-band uid="cert" level="3" -->
+        <!-- @include lang-band uid="cert" level="3" pair="1" -->
       </div>
     </div>
   </section>
@@ -166,8 +168,10 @@
   <!-- CÓMO FUNCIONA: the birth certificate gains its translation and seal as the steps pass (Bruma) -->
   <section class="r2-chapter r2-process sec bg-raised text-fg" data-remaster-beat="process" data-ground="bruma" aria-labelledby="p-title">
     <div class="wrap">
-      <h2 id="p-title" class="r2-monument">Cómo funciona</h2>
-      <p class="lead r2-lead">Cuatro pasos, con una cotización por escrito antes de empezar.</p>
+      <div class="r5-head" data-r5-head>
+        <div class="r5-head-title"><h2 id="p-title" class="r2-monument">Cómo funciona</h2></div>
+        <div class="r5-head-side"><p class="lead">Cuatro pasos, con una cotización por escrito antes de empezar.</p></div>
+      </div>
       <div class="r2-sheet-grid" data-list-object="sticky-sheet">
         <div class="r2-sheet-col">
           <div class="r2-sheet" data-r2-sheet data-step="4" aria-hidden="true">
@@ -191,10 +195,10 @@
           </div>
         </div>
         <ol class="r2-steps">
-          <li data-r2-step="1"><span class="r2-step-num" aria-hidden="true">01</span><h3>Envíe su documento</h3><p class="text-muted">Adjunte un escaneo o una foto legible, e indique el idioma de origen y de destino.</p></li>
-          <li data-r2-step="2"><span class="r2-step-num" aria-hidden="true">02</span><h3>Reciba su cotización por escrito</h3><p class="text-muted">Le indicamos alcance, plazo y valor. Usted confirma antes de que empecemos.</p></li>
+          <li data-r2-step="1"><span class="r2-step-num" aria-hidden="true">01</span><h3>Envía tu documento</h3><p class="text-muted">Adjunta un escaneo o una foto legible, e indica el idioma de origen y de destino.</p></li>
+          <li data-r2-step="2"><span class="r2-step-num" aria-hidden="true">02</span><h3>Recibe tu cotización por escrito</h3><p class="text-muted">Te indicamos alcance, plazo y valor. Tú confirmas antes de que empecemos.</p></li>
           <li data-r2-step="3"><span class="r2-step-num" aria-hidden="true">03</span><h3>Traducción y certificación</h3><p class="text-muted">Un traductor realiza la traducción y firma la declaración de fidelidad al original.</p></li>
-          <li data-r2-step="4"><span class="r2-step-num" aria-hidden="true">04</span><h3>Entrega digital o física</h3><p class="text-muted">Recibe el documento en PDF o impreso, según lo que le pida la institución.</p></li>
+          <li data-r2-step="4"><span class="r2-step-num" aria-hidden="true">04</span><h3>Entrega digital o física</h3><p class="text-muted">Recibes el documento en PDF o impreso, según lo que te pida la institución.</p></li>
         </ol>
       </div>
     </div>
@@ -211,9 +215,26 @@
         </li>
         <li class="r2-plate">
           <h3><a href="#" title="No incluido en el prototipo">Traducción notariada</a></h3>
-          <p class="text-muted">Traducción certificada con el trámite notarial que su caso requiera. Le indicamos los pasos antes de empezar.</p>
+          <p class="text-muted">Traducción certificada con el trámite notarial que tu caso requiera. Te indicamos los pasos antes de empezar.</p>
         </li>
       </ul>
+    </div>
+  </section>
+
+  <!-- PREGUNTAS FRECUENTES: per-service block, FAQPage JSON-LD written by build.mjs (BRG-89 §3.5) -->
+  <section class="sec r2-chapter bg-raised text-fg" data-remaster-beat="questions" data-ground="bruma" data-r5-faq aria-labelledby="faq-title">
+    <div class="wrap r5-faq-grid">
+      <div>
+        <p class="label">Preguntas frecuentes</p>
+        <h2 id="faq-title" class="r2-monument r4-title">Lo que suelen preguntarnos sobre la traducción certificada</h2>
+      </div>
+      <div class="faq">
+          <!-- @include faq-accordion q="¿Qué es una traducción certificada?" a="Es la traducción completa de un documento, con una declaración firmada por el traductor que confirma que es fiel al original. Traducimos también los sellos, firmas y anotaciones, y la entregamos con el sello de certificación de Bridge. Se pide cuando una institución pide tu documento en otro idioma." -->
+          <!-- @include faq-accordion q="¿Cuánto tarda una traducción certificada?" a="Depende de la extensión del documento, la combinación de idiomas y la urgencia. Antes de empezar te confirmamos el plazo por escrito, junto con el valor. El plazo base de un documento corto está [por confirmar con Bridge]. Si tienes una fecha límite, indícala al pedir tu cotización." -->
+          <!-- @include faq-accordion q="¿Cuánto cuesta traducir un documento?" a="No hay una tarifa única: el valor depende de la cantidad de páginas o palabras, los idiomas, la urgencia y el tipo de entrega. Envíanos el archivo y te enviamos la cotización por escrito antes de empezar. Los trámites adicionales, como la notarización, se cotizan aparte. [tarifa base por confirmar]" -->
+          <!-- @include faq-accordion q="¿Aceptarán mi traducción certificada en una notaría o un consulado?" a="La aceptación final depende de la institución que la recibe: cada notaría, consulado, universidad o autoridad migratoria define sus requisitos. Antes de empezar te indicamos si tu caso requiere pasos adicionales, como un trámite notarial o una apostilla. Conviene que consultes primero qué te piden. [validar con Bridge]" -->
+          <!-- @include faq-accordion q="¿Cómo envío mi documento para traducir?" a="Adjunta un escaneo o una foto legible en el cotizador de traducción, hasta 20 MB por archivo, e indica el idioma del documento y el idioma de destino. También puedes escribirnos por WhatsApp. Recibes la traducción en PDF o impresa, según lo que te pida la institución." -->
+      </div>
     </div>
   </section>
 
@@ -226,8 +247,8 @@
   <section class="r2-chapter sec bg-surface text-fg" data-remaster-beat="contact" data-ground="white" aria-labelledby="k-title">
     <div class="wrap grid gap-y-12 lg:grid-cols-12 lg:gap-x-8">
       <div class="lg:col-span-6">
-        <h2 id="k-title" class="r2-monument r2-monument-sm">Cuéntenos qué documento necesita traducir<span class="sr-only">.</span><span class="r2-stop" aria-hidden="true"></span></h2>
-        <p class="lead mt-6">Escríbanos por WhatsApp, llámenos o solicite una cotización con sus archivos adjuntos.</p>
+        <h2 id="k-title" class="r2-monument r2-monument-sm">Cuéntanos qué documento necesitas traducir<span class="sr-only">.</span><span class="r2-stop" aria-hidden="true"></span></h2>
+        <p class="lead mt-6">Escríbenos por WhatsApp, llámanos o solicita una cotización con tus archivos adjuntos.</p>
       </div>
       <div class="lg:col-span-5 lg:col-start-8">
         <!-- @include contact-block message="Hola%2C%20quisiera%20cotizar%20una%20traducci%C3%B3n%20certificada" quote="cotizacion-traduccion.html" -->

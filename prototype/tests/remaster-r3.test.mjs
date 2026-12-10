@@ -155,12 +155,12 @@ test('T10 certified page shows three marked sample documents', () => {
 });
 
 // ---- Task 7: interpretation trims and photo (spec §3.6) ----
-test('T11 interpretation drops the comparison and FAQ and keeps the planner', () => {
+test('T11 interpretation drops the comparison and keeps the planner', () => {
   const page = read('dist/interpretacion-simultanea.html');
   const h2s = [...page.matchAll(/<h2\b[^>]*>([\s\S]*?)<\/h2>/g)].map(([, t]) => t);
   assert.ok(h2s.length > 0, 'page built');
   assert.ok(!h2s.some((t) => /consecutiva/i.test(t)), 'no simultaneous-vs-consecutive section');
-  assert.doesNotMatch(page, /class="[^"]*\bfaq\b|<details\b/, 'no FAQ accordion');
+  // BRG-89 §3.8: the per-service FAQ block returns (R5 T10); the comparison section stays out
   assert.match(page, /id="planificador"/);
   assert.doesNotMatch(page, /preguntas-frecuentes\.html/, 'BRG-86 §3.10: no FAQ page to link');
   const hero = page.match(/<img\b[^>]*fetchpriority="high"[^>]*>/)?.[0] ?? '';
@@ -213,7 +213,7 @@ test('T17 chooser offers a quieter third route to Contacto', () => {
   const html = read('dist/cotizacion.html').match(/<main\b[\s\S]*?<\/main>/)?.[0] ?? ''; // the header menu also links contacto.html
   const link = html.match(/<a\b[^>]*href="contacto\.html"[^>]*>([\s\S]*?)<\/a>/);
   assert.ok(link, 'link to contacto.html');
-  assert.match(link[1].replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' '), /¿Proyecto grande o con IA\? Escríbanos/);
+  assert.match(link[1].replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' '), /¿Proyecto grande o con IA\? Escríbenos/); // BRG-89 §3.8: tú
   assert.doesNotMatch(link[0], /svc-link/, 'not a service card');
 });
 

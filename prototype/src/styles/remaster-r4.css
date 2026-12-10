@@ -8,10 +8,11 @@
   line-height: 1.05;
 }
 
-/* Hero: one sentence per line, so heading, lead and button share the first 1440x900 view (R3 §3.1) */
+/* Hero: one sentence per line, so heading, lead and button share the first 1440x900 view (R3 §3.1).
+   2.8rem cap: the R5 italic keywords are wider, and 3rem broke the second sentence at 1440 (BRG-89 §3.2) */
 .page-home-r1 .r4-hero-title {
   max-width: none;
-  font-size: clamp(2.25rem, 3.4vw, 3rem);
+  font-size: clamp(2.25rem, 3.4vw, 2.8rem);
   line-height: 1.05;
 }
 
@@ -43,7 +44,7 @@
   border-bottom: 1px solid var(--border);
 }
 
-.r4-rows li {
+.r4-rows > li {
   display: grid;
   gap: 0.5rem 2rem;
   padding-block: 1.5rem;
@@ -60,7 +61,7 @@
 }
 
 @media (min-width: 40rem) {
-  .r4-rows li {
+  .r4-rows > li {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     align-items: center;
   }

@@ -42,25 +42,25 @@
   function vContact() {
     const e = $('email').value.trim(), p = $('telefono').value.trim();
     let em = '', pm = '';
-    if (e && !emailRe.test(e)) em = 'El correo no parece válido. Revise que tenga la forma nombre@dominio.com.';
-    if (p && p.replace(/\D/g, '').length < 7) pm = 'El teléfono es muy corto. Escríbalo con código de país, por ejemplo +593 99 000 0000.';
+    if (e && !emailRe.test(e)) em = 'El correo no parece válido. Revisa que tenga la forma nombre@dominio.com.';
+    if (p && p.replace(/\D/g, '').length < 7) pm = 'El teléfono es muy corto. Escríbelo con código de país, por ejemplo +593 99 000 0000.';
     if (!e && !p && touched.has('email') && touched.has('telefono')) {
-      em = 'Indique un correo o un teléfono para poder responderle.';
-      pm = 'Indique un teléfono o un correo para poder responderle.';
+      em = 'Indica un correo o un teléfono para poder responderte.';
+      pm = 'Indica un teléfono o un correo para poder responderte.';
     }
     setError('email', em); setError('telefono', pm);
   }
   const V = {
-    nombre: () => setError('nombre', $('nombre').value.trim() ? '' : 'Escriba su nombre completo.'),
+    nombre: () => setError('nombre', $('nombre').value.trim() ? '' : 'Escribe tu nombre completo.'),
     email: vContact, telefono: vContact,
-    servicio: () => setError('servicio', $('servicio').value ? '' : 'Seleccione el servicio que necesita.'),
-    'idioma-origen': () => { setError('idioma-origen', $('idioma-origen').value ? '' : 'Seleccione el idioma del documento original.'); vSame(); },
-    'idioma-destino': () => { setError('idioma-destino', $('idioma-destino').value ? '' : 'Seleccione el idioma al que debe traducirse.'); vSame(); },
+    servicio: () => setError('servicio', $('servicio').value ? '' : 'Selecciona el servicio que necesitas.'),
+    'idioma-origen': () => { setError('idioma-origen', $('idioma-origen').value ? '' : 'Selecciona el idioma del documento original.'); vSame(); },
+    'idioma-destino': () => { setError('idioma-destino', $('idioma-destino').value ? '' : 'Selecciona el idioma al que debe traducirse.'); vSame(); },
     fecha: () => {
       const d = $('fecha'), bad = !d.disabled && d.value && d.value < d.min;
-      setError('fecha', bad ? 'Esa fecha ya pasó. Elija una fecha desde hoy, o marque «Sin urgencia».' : '');
+      setError('fecha', bad ? 'Esa fecha ya pasó. Elige una fecha desde hoy, o marca «Sin urgencia».' : '');
     },
-    consentimiento: () => setError('consentimiento', $('consentimiento').checked ? '' : 'Para enviar la solicitud debe aceptar la política de privacidad.'),
+    consentimiento: () => setError('consentimiento', $('consentimiento').checked ? '' : 'Para enviar la solicitud debes aceptar la política de privacidad.'),
   };
   function vSame() {
     const a = $('idioma-origen').value, b = $('idioma-destino').value;
@@ -97,9 +97,9 @@
     const keep = [], msgs = [];
     [...fileInput.files].forEach((f) => {
       const ext = f.name.split('.').pop().toLowerCase();
-      if (!EXT.includes(ext)) msgs.push(`«${f.name}» no es un formato admitido. Use PDF, JPG, PNG o DOCX.`);
-      else if (f.size > MAX_BYTES) msgs.push(`«${f.name}» pesa ${fmtMB(f.size)} y el máximo es 20 MB por archivo. Comprímalo o divídalo.`);
-      else if (keep.length >= MAX_FILES) msgs.push(`Solo se admiten ${MAX_FILES} archivos; «${f.name}» no se adjuntó. Puede reunir varios en un solo PDF.`);
+      if (!EXT.includes(ext)) msgs.push(`«${f.name}» no es un formato admitido. Usa PDF, JPG, PNG o DOCX.`);
+      else if (f.size > MAX_BYTES) msgs.push(`«${f.name}» pesa ${fmtMB(f.size)} y el máximo es 20 MB por archivo. Comprímelo o divídelo.`);
+      else if (keep.length >= MAX_FILES) msgs.push(`Solo se admiten ${MAX_FILES} archivos; «${f.name}» no se adjuntó. Puedes reunir varios en un solo PDF.`);
       else keep.push(f);
     });
     if (msgs.length) {
@@ -133,7 +133,7 @@
       return;
     }
     summary.hidden = true;
-    submitBtn.disabled = true; submitBtn.querySelector('span').textContent = 'Enviando…'; status.textContent = 'Enviando su solicitud…';
+    submitBtn.disabled = true; submitBtn.querySelector('span').textContent = 'Enviando…'; status.textContent = 'Enviando tu solicitud…';
     setTimeout(() => { location.href = 'cotizacion-gracias.html?servicio=traduccion'; }, 700);   // prototype: simulated success
   });
   summary.addEventListener('click', (e) => {
@@ -141,7 +141,7 @@
     e.preventDefault(); const el = $(a.dataset.field); el.focus(); el.scrollIntoView({ block: 'center' });
   });
 
-  // ---- prefill from the URL: ?origen=xx&destino=yy&servicio=zz (service pages), ?idioma=otro (language band). Unknown values are ignored. ----
+  // ---- prefill from the URL: ?origen=xx&destino=yy&servicio=zz (service pages), ?idioma=otro (language band), ?notarizacion=1 (Home row, BRG-89 §3.3). Unknown values are ignored. ----
   (() => {
     const q = new URLSearchParams(location.search), done = [];
     // the options are the whitelist (languages.json codes plus "otro"); values are set with .value, never markup
@@ -153,12 +153,14 @@
     const o = apply('idioma-origen', q.get('origen')) || apply('idioma-origen', q.get('idioma'), true), d = apply('idioma-destino', q.get('destino'));
     if (o && d && $('idioma-origen').value === $('idioma-destino').value) { $('idioma-destino').value = ''; }   // same language: keep origin only
     const s = apply('servicio', q.get('servicio'));
+    const n = q.get('notarizacion') === '1';   // notarisation is an add-on checkbox, not a service (BRG-84 T14)
+    if (n) $('need-not').checked = true;
     const pair = o && $('idioma-destino').value;
     const note = $('prefill-nota');
-    if (o && $('idioma-origen').value === 'otro') note.querySelector('span').textContent = 'Marcamos «Otro». Indique el idioma en el mensaje y le respondemos.';
-    else if (o || d) note.querySelector('span').textContent = pair ? 'Hemos completado el par de idiomas que eligió. Puede cambiarlo si lo necesita.' : 'Hemos completado el idioma que eligió. Falta indicar el otro.';
-    if (!(o || d) && s) note.querySelector('span').textContent = 'Hemos completado el servicio que eligió. Puede cambiarlo si lo necesita.';
-    note.hidden = !(o || d || s);
+    if (o && $('idioma-origen').value === 'otro') note.querySelector('span').textContent = 'Marcamos «Otro». Indica el idioma en el mensaje y te respondemos.';
+    else if (o || d) note.querySelector('span').textContent = pair ? 'Hemos completado el par de idiomas que elegiste. Puedes cambiarlo si lo necesitas.' : 'Hemos completado el idioma que elegiste. Falta indicar el otro.';
+    if (!(o || d) && (s || n)) note.querySelector('span').textContent = n ? 'Hemos completado el servicio y marcado la notarización. Puedes cambiarlo si lo necesitas.' : 'Hemos completado el servicio que elegiste. Puedes cambiarlo si lo necesitas.';
+    note.hidden = !(o || d || s || n);
   })();
 
   // ---- review toggle: ?estado=errores renders server-style errors with sample input ----
@@ -168,9 +170,9 @@
     fecha.value = '2024-01-10'; $('mensaje').value = 'Necesito traducir mi título universitario para presentarlo en un consulado.';
     ['email', 'telefono'].forEach((id) => touched.add(id));
     errors.clear();
-    setError('nombre', 'Escriba su nombre completo.');
+    setError('nombre', 'Escribe tu nombre completo.');
     vContact(); V.servicio(); V.fecha(); V.consentimiento(); vSame();
-    setError('archivos', '«escritura-notarial.pdf» pesa 26,0 MB y el máximo es 20 MB por archivo. Comprímalo o divídalo.');
+    setError('archivos', '«escritura-notarial.pdf» pesa 26,0 MB y el máximo es 20 MB por archivo. Comprímelo o divídelo.');
     renderSummary();
   }
 })();

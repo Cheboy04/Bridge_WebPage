@@ -79,6 +79,16 @@ test('T5 keyword trail is drawn at rest and drawn once with motion', async () =>
   }
 });
 
+test('T6 the row links prefill the translation form', async () => {
+  for (const [query, service, notarised] of [['servicio=escrita', 'escrita', false], ['servicio=legal', 'legal', false], ['servicio=certificada&notarizacion=1', 'certificada', true]]) {
+    const tab = await open(`cotizacion-traduccion.html?${query}`);
+    assert.equal(await tab.locator('#servicio').inputValue(), service, `${query}: service`);
+    assert.equal(await tab.locator('#need-not').isChecked(), notarised, `${query}: notarisation`);
+    assert.ok(await tab.locator('#prefill-nota').isVisible(), `${query}: prefill note`);
+    await tab.context().close();
+  }
+});
+
 test('T9 Certified hero columns end together and the before/after side column is sticky', async () => {
   const tab = await open('traduccion-certificada.html');
   const gap = await tab.evaluate(() => {
@@ -93,13 +103,15 @@ test('T9 Certified hero columns end together and the before/after side column is
   await moving.waitForSelector('.ba[data-ready]');
   const stuck = await moving.evaluate(async () => {
     const side = document.querySelector('.ba-side'), stage = document.querySelector('[data-ba-stage]');
-    const before = side.getBoundingClientRect().top;
-    window.scrollBy({ top: stage.getBoundingClientRect().top + stage.offsetHeight / 3, behavior: 'instant' });
+    // scroll to the middle of the column's travel: the stage is past its sticky top, the column is not at the stage's foot yet
+    const travel = stage.offsetHeight - side.offsetHeight;
+    const stickyTop = parseFloat(getComputedStyle(side).top) || 0;
+    window.scrollBy({ top: stage.getBoundingClientRect().top - stickyTop + travel / 2, behavior: 'instant' });
     await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
-    return { position: getComputedStyle(side).position, top: side.getBoundingClientRect().top, before, stageTop: stage.getBoundingClientRect().top };
+    return { travel, stickyTop, top: side.getBoundingClientRect().top, stageTop: stage.getBoundingClientRect().top };
   });
-  assert.equal(stuck.position, 'sticky');
-  assert.ok(stuck.stageTop < 0, 'stage scrolled past the top');
-  assert.ok(stuck.top >= 0 && stuck.top <= 160, `side column stays in view (${Math.round(stuck.top)})`);
+  assert.ok(stuck.travel > 0, `the stage is taller than the side column (${stuck.travel})`);
+  assert.ok(stuck.stageTop < stuck.stickyTop - 8, 'stage scrolled past the sticky line');
+  assert.ok(Math.abs(stuck.top - stuck.stickyTop) <= 2, `side column held at its sticky top (${Math.round(stuck.top)} vs ${stuck.stickyTop})`);
   await moving.context().close();
 });

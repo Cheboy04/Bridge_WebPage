@@ -33,7 +33,7 @@ test('decorations stay inside their section and amber stays on Tinta', async () 
     const problems = await tab.evaluate(async () => {
       const amber = '#e3a148';
       const settle = (el) => { el.scrollIntoView({ block: 'center', behavior: 'instant' }); return new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))); };
-      const shown = [...document.querySelectorAll('.r2-seam, .r2-cross, .r2-stop, [data-r2-pair], [data-r2-sheet]')]
+      const shown = [...document.querySelectorAll('.r2-seam, .r2-stop, [data-r2-pair], [data-r2-sheet]')]
         .filter((el) => getComputedStyle(el).display !== 'none');
       if (shown.length < 3) return ['fewer than three R2 decorations rendered'];
       const out = [];

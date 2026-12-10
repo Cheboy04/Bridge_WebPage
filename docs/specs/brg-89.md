@@ -30,7 +30,7 @@ This spec turns the owner's review of the R4 artifact, as recorded in [`r5-desig
 - At ≥ 64rem: two columns, bottom-aligned; the content under the head stays full width. Under 64rem: stacked, as before.
 - Rule (all site pages, 1440 px): no `h1`/`h2` in `main` whose parent is wider than 900 px has a `p.lead` as its next sibling. Headings that sit in a narrow column beside their content already use the space and are not touched.
 - Right-hand content where it beats the lead:
-  - **Home, Especialización:** the main-pair card (`[data-r4-main-pair]`), moved out of the band (`lang-band` param `pair="0"`); Certified keeps it inside the band.
+  - **Home, Especialización:** the main-pair card (`[data-r4-main-pair]`), moved out of the band into its own `main-pair` component; `lang-band` includes it only with `pair="1"` (Certified).
   - **Home, Interpretación:** the three modes as chips (`ul[data-r5-modes]`: Presencial · Remota (RSI) · Híbrida) above the lead.
   - **Por qué Bridge:** split head; the "18+" mark becomes a large numeral (`.r5-numeral`) that anchors the row of four.
 
@@ -44,13 +44,13 @@ This spec turns the owner's review of the R4 artifact, as recorded in [`r5-desig
 
 - Each of the four rows in `ul.r4-rows[data-list-object="active-rows"]` is one link `a.r5-row` wrapping its `h3` and its examples as tags (`.r5-tags`, at least two `li` each).
   - Certificada → `traduccion-certificada.html`.
-  - Corporativa y especializada → `cotizacion-traduccion.html?servicio=corporativa`; Jurídica y legal → `?servicio=legal`; Con notarización → `?servicio=notarizacion`. The translation form's `servicio` select gains `corporativa` and `notarizacion`; `quote-form.js` already preselects any listed value.
+  - Corporativa y especializada → `cotizacion-traduccion.html?servicio=escrita`; Jurídica y legal → `?servicio=legal`; Con notarización → `?servicio=certificada&notarizacion=1`. The service list stays as R3 decided (BRG-84 T14: notarisation is an add-on checkbox, not a service); `quote-form.js` preselects the service and, with `notarizacion=1`, ticks `#need-not`.
 - Motion: on hover/focus the row tints and the arrow slides in; the arrow is visible at rest; no slide under reduced motion; `:focus-visible` outline.
 - `[data-r4-callout]` becomes a Tinta band (`mode-cabina`) titled "Soluciones para grandes proyectos." with four marked points: Capacidad operativa · Consistencia terminológica · Confidencialidad · Cumplimiento de plazos.
 
 ### 3.4 Certified Translation
 
-- **Hero:** "En resumen" (Cotización · Plazo de entrega · Entrega) leaves the sample card and becomes a three-column strip `dl[data-r5-summary]` under the buttons; the card keeps the sample and the seal. At 1440 px the two columns end within 64 px of each other.
+- **Hero:** "En resumen" (Cotización · Plazo de entrega · Entrega) leaves the sample card and becomes a three-column strip `dl[data-r5-summary]` under the buttons; the card keeps the sample and the seal. At 1440 px the two columns end within 64 px of each other: the card runs from the title to the strip, seal at its foot.
 - **Band removed:** no `.r2-cross` ("Faithful to the original.") on any page, and its CSS goes. The heading "Fiel al original." stays.
 - **Before/after:** `sig-before-after` gets a side column `.ba-side` (intro, then the "Qué recibes" list `ul.r2-evidence`, then the hint), param `evidence="1"`. With the slider active at ≥ 64rem the side column is `position: sticky` beside the stage. At rest it stacks above both sheets.
 
@@ -93,18 +93,51 @@ Runner: `node --test` (`npm test` builds first). Contract tests in `prototype/te
 | T3 | contract: the head's right side holds the pair, the modes and the numeral | §3.1 Home specials | put the pair back in the band on Home |
 | T4 | contract: hero keywords, two tiers, kicker, credits in the footer | §3.2 | restore the service line |
 | T5 | browser: keyword trail drawn at rest, animated with motion | §3.2 | animate under reduced motion |
-| T6 | contract: four rows are links with tags and the right targets | §3.3 | point Jurídica to `#` |
+| T6 | contract + browser: four rows are links with tags; their targets prefill the form | §3.3 | point Jurídica to `#`; drop the `notarizacion` prefill |
 | T7 | contract: large-projects band on Tinta with four points | §3.3 | drop one point |
 | T8 | contract: Certified hero summary strip, no crossing band | §3.4 | restore `.r2-cross` |
-| T9 | browser: Certified hero columns end together; side column sticky | §3.4 | remove `position: sticky` |
-| T10 | contract: FAQ blocks, 4–6 items, 40–60 words, on the three pages only | §3.5 | add a seventh question |
-| T11 | contract: FAQPage JSON-LD matches the visible items; Organization on every page | §3.5 | edit one question in the JSON-LD generator |
+| T9 | browser: Certified hero columns end together; side column sticky | §3.4 | remove `position: sticky`; stop stretching the card |
+| T10 | contract: FAQ blocks, exact item counts, 40–60 words, on the three pages only | §3.5 | add a sixth question; cut an answer under 40 words |
+| T11 | contract: FAQPage JSON-LD matches the visible items; Organization on every page | §3.5 | edit one question in the JSON-LD generator; drop the ProfessionalService type |
 | T12 | contract: tú across pages and scripts | §3.6 | put back "Conozca Bridge" |
 | T13 | gate: `npm test` + `check.mjs` on every page at 1440/390/320 | D11.2 | — (gate) |
 
 ## 5. Implementation notes
 
-(filled during implementation)
+The calls the agent took alone:
+
+- **§3.1 rule:** it measures the heading's parent (> 900 px at 1440), so headings already in a narrow column beside their content (Interpretation page, quote forms) are not forced into the split. Pages split: Home (translation, interpretation, languages, why, quote start), Certified (samples, price, languages, process), Contacto and Cotización (`h1` + lead), and the quote start on Nosotros.
+- **§3.1 Especialización:** the lead stays under the title on the left; the right side is the pair card. **Why:** from 40rem every reason's mark sits in a 4.5rem slot, so the "18+" numeral and the icons share one line.
+- **§3.2:** the Google Fonts URL now loads Literata's italic axis (the italic was synthesised before; the testimonial quotes gain the real italic too). The R4 hero cap goes from 3rem to 2.8rem, edited in R4's rule rather than overridden: with the italic keywords, 3rem broke the second sentence at 1440. The second sentence gets a 0.22em top margin so the first trail does not touch it.
+- **§3.3 ping-pong:** the first draft added `corporativa` and `notarizacion` to the service select; the full suite went red on BRG-84 T14 (R3 decided notarisation is an add-on checkbox, r3-design §4). The rows now route inside that model and the form ticks the checkbox; T6 was rewritten to match and a browser check proves the prefill. R4's `.r4-rows li` became `.r4-rows > li`: it also styled the nested tags.
+- **§3.4:** the sample card stretches in its grid row (`align-self: stretch` over R3's `align-items: start`) with the seal at its foot. "Fiel al original." keeps open space at its right now the band is gone: it is the signature heading over the two-column stage, so the space is left on purpose and flagged to the owner.
+- **§3.5 grounds:** Certified `related` (white) → `questions` (Bruma) → `close` (Tinta); on Interpretation the contact block moves to white so the FAQ (Bruma) and contact alternate; on Contacto the quote start goes back to white with the FAQ (Bruma) between. FAQ headings are monuments on the R1 pages (R2 "every chapter heading is a monument") and `t-h2` on Interpretation. The Organization JSON-LD sits in `head.html`, so every page (the gallery too) carries it.
+- **§3.6:** T12 skips `name="…"` attributes (`necesita[]` is the form's API) and leaves "su idioma" off the list (the attendees' language, third person). Every remaining `su`/`sus` was read: institutions, attendees, interpreters, companies and the testimonial placeholder. FAQ answers avoid third-person "necesita" so the list stays strict.
+- **C3** (each mutation built, the named test run, the source restored):
+
+| Test | Mutation | Result |
+| --- | --- | --- |
+| T1 | unwrap the Home translation head | red |
+| T2 | drop the ≥ 64rem grid | red |
+| T3 | put the pair back in the band on Home | red |
+| T4 | restore the hero service line | red |
+| T5 | wrap the trail in `@media all` | survived: the global reduced-motion reset in `app.css` (`animation: none !important`) still stops it, an equivalent mutant |
+| T5 | drop that global reset | survived: the local `no-preference` guard still holds |
+| T5 | both at once | red |
+| T6 | point Jurídica to `#` | red |
+| T6 (browser) | drop the `notarizacion` prefill | red |
+| T7 | drop one band point | red |
+| T8 | restore `.r2-cross` | red |
+| T9 | remove `position: sticky` | red |
+| T9 | stop stretching the sample card | red |
+| T10 | add a sixth question to Certified | red |
+| T10 | cut one Contacto answer to 42 words | survived: still in range, the mutation was too weak |
+| T10 | cut it to 30 words | red |
+| T11 | edit one question in the JSON-LD generator | red |
+| T11 | change the ProfessionalService type | red |
+| T12 | put back "Conozca Bridge" | red |
+
+- **Superseded tests (§3.8):** R1 browser handle label "Desliza"; R2 story adds `questions`, no crossed word, browser decoration list; R3 T11, T16, T17; R4 T3, T5, T8, T12. Each edit cites BRG-89 §3.8.
 
 ## 6. Spec change log
 

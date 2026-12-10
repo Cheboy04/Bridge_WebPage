@@ -1,8 +1,8 @@
 <!doctype html>
-<!-- PROTOTYPE, stage W3. Event (interpretación) quote form (Documento, always). PLACEHOLDER: contact data, response time, 90-day retention [plazo por confirmar]. Service options mock the CMS. Prefill from the event planner query string. Logic in assets/js/event-quote-form.js. Draft Spanish (usted). -->
+<!-- PROTOTYPE, stage W3. Event (interpretación) quote form (Documento, always). PLACEHOLDER: contact data, response time, 90-day retention [plazo por confirmar]. Service options mock the CMS. Prefill from the event planner query string. Logic in assets/js/event-quote-form.js. Draft Spanish (tú, BRG-89). -->
 <html lang="es">
 <head>
-<!-- @include head title="Cotizar interpretación | Bridge Traducciones" description="Solicite una cotización de interpretación simultánea, consecutiva o de equipos y cabinas para su evento en Quito." -->
+<!-- @include head title="Cotizar interpretación | Bridge Traducciones" description="Solicita una cotización de interpretación simultánea, consecutiva o de equipos y cabinas para tu evento en Quito." -->
 </head>
 <body>
 <a class="skip-link" href="#main">Saltar al contenido</a>
@@ -16,11 +16,11 @@
 
       <div class="mt-8 grid gap-y-12 lg:mt-12 lg:grid-cols-12 lg:gap-x-8">
         <div class="lg:col-span-7">
-          <h1 id="f-title">Cotizar interpretación para su evento</h1>
-          <p class="lead mt-5">Cuéntenos cómo será su evento. Le respondemos con el alcance, los equipos y el valor.</p>
+          <h1 id="f-title">Cotizar interpretación para tu evento</h1>
+          <p class="lead mt-5">Cuéntanos cómo será tu evento. Te respondemos con el alcance, los equipos y el valor.</p>
 
-          <p id="prefill-note" class="mt-6 flex items-start gap-2 t-small text-muted" hidden><svg class="icon icon-20 mt-0.5 shrink-0" aria-hidden="true"><use href="#i-info"/></svg><span>Completamos estos datos con el resumen de su evento. Revíselos y marque los idiomas que necesita.</span></p>
-          <p id="estado-aviso" class="mt-6 flex items-start gap-2 rounded-control bg-raised p-3 t-small" hidden><svg class="icon icon-20 mt-0.5 shrink-0" aria-hidden="true"><use href="#i-info"/></svg><span>Vista de revisión: errores de ejemplo, como los devolvería el servidor. Quite <code>?estado=errores</code> de la dirección para ver el formulario limpio.</span></p>
+          <p id="prefill-note" class="mt-6 flex items-start gap-2 t-small text-muted" hidden><svg class="icon icon-20 mt-0.5 shrink-0" aria-hidden="true"><use href="#i-info"/></svg><span>Completamos estos datos con el resumen de tu evento. Revísalos y marca los idiomas que necesitas.</span></p>
+          <p id="estado-aviso" class="mt-6 flex items-start gap-2 rounded-control bg-raised p-3 t-small" hidden><svg class="icon icon-20 mt-0.5 shrink-0" aria-hidden="true"><use href="#i-info"/></svg><span>Vista de revisión: errores de ejemplo, como los devolvería el servidor. Quita <code>?estado=errores</code> de la dirección para ver el formulario limpio.</span></p>
 
           <div id="error-summary" tabindex="-1" aria-labelledby="error-summary-title" hidden class="mt-8 rounded-card border border-err p-5 sm:p-6">
             <h2 id="error-summary-title" class="flex items-center gap-2 font-sans text-[length:var(--text-h4)] font-bold leading-tight text-err"></h2>
@@ -31,7 +31,7 @@
           <form id="quote-form" class="mt-10 grid gap-12" action="cotizacion-gracias.html?servicio=interpretacion" method="post" novalidate>
 
             <fieldset class="m-0 grid min-w-0 gap-6 border-0 p-0">
-              <legend class="mb-6 p-0 font-serif text-[length:var(--text-h3)] font-medium leading-tight">Sus datos</legend>
+              <legend class="mb-6 p-0 font-serif text-[length:var(--text-h3)] font-medium leading-tight">Tus datos</legend>
               <!-- @include field-text id="nombre" name="nombre" label="Nombre y apellido" required="1" autocomplete="name" -->
               <p class="-mb-2 t-small text-muted" id="contacto-nota">Necesitamos al menos un medio para responderle: correo o teléfono. Basta con uno.</p>
               <div class="grid gap-6 sm:grid-cols-2">
@@ -43,18 +43,18 @@
 
             <hr class="m-0 border-0 border-t border-line">
             <fieldset class="m-0 grid min-w-0 gap-6 border-0 p-0">
-              <legend class="mb-6 p-0 font-serif text-[length:var(--text-h3)] font-medium leading-tight">Su evento</legend>
-              <!-- @include field-select id="servicio" name="servicio" label="Servicio" required="1" options="<option value=''>Seleccione un servicio</option><option value='simultanea'>Interpretación simultánea</option><option value='consecutiva'>Interpretación consecutiva</option><option value='equipos'>Equipos y cabinas</option>" -->
+              <legend class="mb-6 p-0 font-serif text-[length:var(--text-h3)] font-medium leading-tight">Tu evento</legend>
+              <!-- @include field-select id="servicio" name="servicio" label="Servicio" required="1" options="<option value=''>Selecciona un servicio</option><option value='simultanea'>Interpretación simultánea</option><option value='consecutiva'>Interpretación consecutiva</option><option value='equipos'>Equipos y cabinas</option>" -->
 
               <div class="grid gap-6 sm:grid-cols-2">
-                <!-- @include field-text id="fecha" name="fecha" type="date" label="Fecha del evento" hint="Si dura varios días, la de inicio. Déjela en blanco si aún no la define." -->
+                <!-- @include field-text id="fecha" name="fecha" type="date" label="Fecha del evento" hint="Si dura varios días, la de inicio. Déjala en blanco si aún no la defines." -->
                 <!-- @include field-text id="fecha-fin" name="fecha_fin" type="date" label="Fecha de cierre (opcional)" hint="Solo si el evento dura varios días." -->
               </div>
               <!-- @include field-text id="lugar" name="lugar" label="Ciudad y lugar (opcional)" hint="Por ejemplo: Quito, Hotel o centro de convenciones. En remoto, la plataforma." autocomplete="off" -->
 
               <div class="grid gap-6 sm:grid-cols-2">
-                <!-- @include field-select id="modalidad" name="modalidad" label="Modalidad" required="1" options="<option value=''>Seleccione</option><option value='presencial'>Presencial</option><option value='hibrido'>Híbrido (en sala y en línea)</option><option value='remoto'>Remoto</option>" -->
-                <!-- @include field-select id="duracion" name="duracion" label="Duración" required="1" options="<option value=''>Seleccione</option><option value='medio'>Medio día (hasta 6 horas)</option><option value='jornada'>Jornada completa</option><option value='varios'>Varios días</option>" -->
+                <!-- @include field-select id="modalidad" name="modalidad" label="Modalidad" required="1" options="<option value=''>Selecciona</option><option value='presencial'>Presencial</option><option value='hibrido'>Híbrido (en sala y en línea)</option><option value='remoto'>Remoto</option>" -->
+                <!-- @include field-select id="duracion" name="duracion" label="Duración" required="1" options="<option value=''>Selecciona</option><option value='medio'>Medio día (hasta 6 horas)</option><option value='jornada'>Jornada completa</option><option value='varios'>Varios días</option>" -->
               </div>
               <div id="dias-wrap" hidden>
                 <!-- @include field-text id="dias" name="dias" type="number" label="Cantidad de días" hint="De 2 a 30 días." autocomplete="off" -->
@@ -63,8 +63,8 @@
               <!-- @include field-text id="asistentes" name="asistentes" type="number" label="Cantidad de asistentes" required="1" hint="Aproximada. Entre 1 y 5000." autocomplete="off" -->
 
               <fieldset id="lenguas" class="m-0 min-w-0 border-0 p-0" aria-describedby="idi-hint">
-                <legend class="field-label mb-1 p-0">Idiomas que necesita además del español<span class="font-normal text-muted"> (obligatorio)</span></legend>
-                <p id="idi-hint" class="t-small text-muted">Marque al menos uno. La cantidad de intérpretes depende de cuántos marque.</p>
+                <legend class="field-label mb-1 p-0">Idiomas que necesitas además del español<span class="font-normal text-muted"> (obligatorio)</span></legend>
+                <p id="idi-hint" class="t-small text-muted">Marca al menos uno. La cantidad de intérpretes depende de cuántos marque.</p>
                 <div class="mt-2 grid sm:grid-cols-2 sm:gap-x-6 lg:grid-cols-3">
                   <!-- @include field-check id="lang-en" name="lenguas[]" value="en" label="Inglés" -->
                   <!-- @include field-check id="lang-fr" name="lenguas[]" value="fr" label="Francés" -->
@@ -89,7 +89,7 @@
             <fieldset class="m-0 grid min-w-0 gap-6 border-0 p-0">
               <legend class="mb-6 p-0 font-serif text-[length:var(--text-h3)] font-medium leading-tight">Equipos</legend>
               <fieldset class="m-0 min-w-0 border-0 p-0" aria-describedby="eq-hint">
-                <legend class="field-label mb-1 p-0">Qué necesita (opcional)</legend>
+                <legend class="field-label mb-1 p-0">Qué necesitas (opcional)</legend>
                 <p id="eq-hint" class="t-small text-muted">Si no está seguro, déjelo en blanco: se lo confirmamos al cotizar.</p>
                 <div class="mt-2 grid">
                   <!-- @include field-check id="need-cabinas" name="necesita[]" label="Cabinas y consolas <span class='block t-small text-muted'>Para los intérpretes, con visión del orador.</span>" -->
@@ -103,7 +103,7 @@
 
             <hr class="m-0 border-0 border-t border-line">
             <div class="grid gap-6">
-              <!-- @include field-check id="consentimiento" name="consentimiento" required="1" label="Acepto la <a class='link' href='#' title='No incluido en el prototipo'>política de privacidad</a> (obligatorio). <span class='block t-small text-muted'>Sus datos se borran 90 días después de recibirlos [plazo por confirmar].</span>" -->
+              <!-- @include field-check id="consentimiento" name="consentimiento" required="1" label="Acepto la <a class='link' href='#' title='No incluido en el prototipo'>política de privacidad</a> (obligatorio). <span class='block t-small text-muted'>Tus datos se borran 90 días después de recibirlos [plazo por confirmar].</span>" -->
 
               <div aria-hidden="true" class="sr-only"><label>No complete este campo <input type="text" id="web" name="web" tabindex="-1" autocomplete="off"></label></div>
 
@@ -120,15 +120,15 @@
             <div>
               <h2 id="aside-title" class="font-sans text-[length:var(--text-h4)] font-bold leading-tight">Qué pasa después</h2>
               <ol class="mt-5 grid list-none gap-5 p-0">
-                <li class="grid grid-cols-[auto_1fr] gap-4"><span class="num font-bold text-link" aria-hidden="true">1</span><span><strong>Revisamos su evento</strong>: fecha, idiomas, asistentes y lugar.</span></li>
-                <li class="grid grid-cols-[auto_1fr] gap-4"><span class="num font-bold text-link" aria-hidden="true">2</span><span><strong>Le enviamos la cotización</strong> con intérpretes, equipos y valor.</span></li>
-                <li class="grid grid-cols-[auto_1fr] gap-4"><span class="num font-bold text-link" aria-hidden="true">3</span><span><strong>Usted confirma</strong> y reservamos al equipo para su fecha.</span></li>
+                <li class="grid grid-cols-[auto_1fr] gap-4"><span class="num font-bold text-link" aria-hidden="true">1</span><span><strong>Revisamos tu evento</strong>: fecha, idiomas, asistentes y lugar.</span></li>
+                <li class="grid grid-cols-[auto_1fr] gap-4"><span class="num font-bold text-link" aria-hidden="true">2</span><span><strong>Te enviamos la cotización</strong> con intérpretes, equipos y valor.</span></li>
+                <li class="grid grid-cols-[auto_1fr] gap-4"><span class="num font-bold text-link" aria-hidden="true">3</span><span><strong>Tú confirmas</strong> y reservamos al equipo para tu fecha.</span></li>
               </ol>
               <p class="mt-5 flex items-start gap-2 t-small text-muted"><svg class="icon icon-20 shrink-0" aria-hidden="true"><use href="#i-clock"/></svg>Respondemos en [tiempo de respuesta por confirmar] en días hábiles.</p>
             </div>
 
             <div>
-              <h3 class="t-h4">¿Prefiere conversar?</h3>
+              <h3 class="t-h4">¿Prefieres conversar?</h3>
               <ul class="mt-2 grid list-none p-0 t-small">
                 <li><a class="flex min-h-11 items-center gap-3 font-semibold text-fg no-underline hover:text-link" href="https://wa.me/593990000000?text=Hola%2C%20quisiera%20cotizar%20interpretaci%C3%B3n%20para%20un%20evento"><svg class="icon icon-20" aria-hidden="true"><use href="#i-message-circle"/></svg>WhatsApp <span class="num font-normal">+593 99 000 0000</span></a></li>
                 <li><a class="flex min-h-11 items-center gap-3 font-semibold text-fg no-underline hover:text-link" href="tel:+59320000000"><svg class="icon icon-20" aria-hidden="true"><use href="#i-phone"/></svg>Llamar <span class="num font-normal">+593 2 000 0000</span></a></li>
@@ -136,7 +136,7 @@
               </ul>
             </div>
 
-            <p class="flex items-start gap-3 t-small text-muted"><svg class="icon icon-20 mt-0.5 shrink-0" aria-hidden="true"><use href="#i-shield-check"/></svg><span>Usamos sus datos solo para preparar la cotización y se borran a los 90 días [plazo por confirmar].</span></p>
+            <p class="flex items-start gap-3 t-small text-muted"><svg class="icon icon-20 mt-0.5 shrink-0" aria-hidden="true"><use href="#i-shield-check"/></svg><span>Usamos tus datos solo para preparar la cotización y se borran a los 90 días [plazo por confirmar].</span></p>
           </div>
         </section>
       </div>

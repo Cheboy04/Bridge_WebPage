@@ -46,13 +46,14 @@ test('Certified slider is operable by drag label, buttons and keyboard', async (
   const range = tab.locator('[data-ba-range]');
   await tab.locator('[data-ba-stage]').scrollIntoViewIfNeeded();
   await tab.waitForSelector('.ba[data-ready]');
-  assert.ok(await tab.getByText('Deslice', { exact: true }).isVisible(), 'handle label visible before use');
+  // BRG-89 §3.8: the handle speaks tú
+  assert.ok(await tab.getByText('Desliza', { exact: true }).isVisible(), 'handle label visible before use');
   assert.ok(await tab.locator('[data-ba-howto]').isVisible(), 'how-to visible in slider mode');
 
   await range.focus();
   // ArrowLeft: the intro sweep may have parked the value at 100, where ArrowRight fires no input (BRG-84 deflake)
   await tab.keyboard.press('ArrowLeft');
-  assert.equal(await tab.getByText('Deslice', { exact: true }).isVisible(), false, 'label collapses after the first keyboard use');
+  assert.equal(await tab.getByText('Desliza', { exact: true }).isVisible(), false, 'label collapses after the first keyboard use');
 
   await tab.getByRole('button', { name: 'Original', exact: true }).click();
   await tab.waitForFunction(() => document.querySelector('[data-ba-range]').value === '100');

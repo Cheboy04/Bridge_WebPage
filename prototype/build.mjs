@@ -31,8 +31,18 @@ function render(html, where, depth = 0) {
 rmSync('dist', { recursive: true, force: true });
 mkdirSync('dist/assets', { recursive: true });
 cpSync('src/assets', 'dist/assets', { recursive: true });
+// BRG-89 §3.5: one FAQPage JSON-LD from the visible items (details[data-faq]), so the two never drift
+const plain = (html) => html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+function faqJsonLd(html) {
+  const items = [...html.matchAll(/<details\b[^>]*data-faq[^>]*>\s*<summary>([\s\S]*?)<\/summary>([\s\S]*?)<\/details>/g)]
+    .map(([, q, a]) => ({ '@type': 'Question', name: plain(q), acceptedAnswer: { '@type': 'Answer', text: plain(a) } }));
+  if (!items.length) return html;
+  const json = JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: items }).replace(/</g, '\\u003c');
+  return html.replace('</head>', `<script type="application/ld+json">${json}</script>\n</head>`);
+}
+
 for (const f of readdirSync('src/pages').filter((f) => f.endsWith('.html'))) {
-  const out = render(read('src/pages/' + f), f);
+  const out = faqJsonLd(render(read('src/pages/' + f), f));
   const left = out.match(/\{\{[\w-]+[^}]*\}\}/);
   if (left) fail(`unreplaced ${left[0]} in ${f}`);
   writeFileSync('dist/' + f, out);

@@ -1,34 +1,38 @@
-<!-- BRG-86 §3.7: quote start, from the client's mockup ("Solicite una cotización" with the steps next to the form).
+<!-- BRG-86 §3.7: quote start, from the client's mockup (the quote card with the steps next to the form).
      params: uid (id prefix, unique per page), ground (data-ground, default white) with bg (bg-surface|bg-raised, default bg-surface).
      Static stand-in: remaster-r4.js checks required fields and email-or-phone, then confirms in place; nothing is sent (P5 builds the real form, D3.1). -->
 <section class="r2-chapter r4-quote-start sec {{bg|bg-surface}} text-fg" data-remaster-beat="quote-start" data-ground="{{ground|white}}" aria-labelledby="{{uid}}-qs-title">
   <div class="wrap">
-    <p class="label">Hablemos de su proyecto</p>
-    <h2 id="{{uid}}-qs-title" class="r2-monument r4-title">El primer paso para conectar<span class="sr-only">.</span><span class="r2-stop" aria-hidden="true"></span></h2>
-    <p class="lead r2-lead">Cuéntenos qué necesita. Nuestro equipo le ayudará a encontrar la solución más adecuada para su proyecto.</p>
+    <div class="r5-head" data-r5-head>
+      <div class="r5-head-title">
+        <p class="label">Hablemos de tu proyecto</p>
+        <h2 id="{{uid}}-qs-title" class="r2-monument r4-title">El primer paso para conectar<span class="sr-only">.</span><span class="r2-stop" aria-hidden="true"></span></h2>
+      </div>
+      <div class="r5-head-side"><p class="lead">Cuéntanos qué necesitas. Nuestro equipo te ayudará a encontrar la solución más adecuada para tu proyecto.</p></div>
+    </div>
     <div class="r4-quote-start-grid">
       <div class="r4-quote-card">
-        <h3 class="t-h4">Solicite su cotización</h3>
+        <h3 class="t-h4">Solicita tu cotización</h3>
         <form class="mt-5 grid gap-5" data-quote-start action="cotizacion-gracias.html" method="post" novalidate>
-          <!-- @include field-text id="{{uid}}-nombre" name="nombre" label="Nombre y apellido" required="1" autocomplete="name" placeholder="Su nombre" -->
+          <!-- @include field-text id="{{uid}}-nombre" name="nombre" label="Nombre y apellido" required="1" autocomplete="name" placeholder="Tu nombre" -->
           <!-- @include field-text id="{{uid}}-empresa" name="empresa" label="Empresa o institución" autocomplete="organization" placeholder="Opcional" -->
           <!-- @include field-text id="{{uid}}-email" name="email" type="email" label="Correo electrónico" autocomplete="email" hint="Opcional si indica un teléfono." placeholder="nombre@ejemplo.com" -->
           <!-- @include field-text id="{{uid}}-telefono" name="telefono" type="tel" label="Teléfono / WhatsApp" autocomplete="tel" hint="Opcional si indica un correo." placeholder="+593" -->
-          <!-- @include field-select id="{{uid}}-servicio" name="servicio" label="¿Qué servicio necesita?" required="1" options="<option value=''>Seleccione un servicio</option><option value='traduccion'>Traducción</option><option value='interpretacion'>Interpretación</option><option value='otro'>Otro</option>" -->
-          <!-- @include field-textarea id="{{uid}}-detalles" name="detalles" label="Cuéntenos más sobre su proyecto" placeholder="Detalles adicionales…" -->
+          <!-- @include field-select id="{{uid}}-servicio" name="servicio" label="¿Qué servicio necesitas?" required="1" options="<option value=''>Selecciona un servicio</option><option value='traduccion'>Traducción</option><option value='interpretacion'>Interpretación</option><option value='otro'>Otro</option>" -->
+          <!-- @include field-textarea id="{{uid}}-detalles" name="detalles" label="Cuéntanos más sobre tu proyecto" placeholder="Detalles adicionales…" -->
           <!-- @include field-check id="{{uid}}-consentimiento" name="consentimiento" required="1" label="He leído y acepto la <a class='link' href='#' title='No incluido en el prototipo'>política de privacidad</a> (obligatorio)." -->
           <div><!-- @include button label="Solicitar cotización" tag="button" type="submit" icon="arrow-right" --></div>
         </form>
-        <p class="mt-2 flex items-start gap-2 font-semibold text-ok" data-quote-start-sent tabindex="-1" hidden><svg class="icon icon-20 mt-0.5 shrink-0" aria-hidden="true"><use href="#i-check"/></svg><span>Gracias, recibimos su solicitud. Le respondemos con una propuesta por el medio que nos indicó en [tiempo de respuesta por confirmar].</span></p>
+        <p class="mt-2 flex items-start gap-2 font-semibold text-ok" data-quote-start-sent tabindex="-1" hidden><svg class="icon icon-20 mt-0.5 shrink-0" aria-hidden="true"><use href="#i-check"/></svg><span>Gracias, recibimos tu solicitud. Te respondemos con una propuesta por el medio que nos indicaste en [tiempo de respuesta por confirmar].</span></p>
       </div>
       <div class="r4-quote-aside">
         <h3 class="t-h3">Así de sencillo.</h3>
         <ol class="r4-steps">
-          <li><span class="r4-step-num num" aria-hidden="true">01</span><div><h4 class="font-bold">Compártanos su proyecto</h4><p class="text-muted">Envíenos sus documentos o cuéntenos los detalles de su evento.</p></div></li>
-          <li><span class="r4-step-num num" aria-hidden="true">02</span><div><h4 class="font-bold">Reciba una propuesta personalizada</h4><p class="text-muted">Evaluamos sus necesidades y le presentamos una cotización con el alcance, plazo y valor del servicio.</p></div></li>
+          <li><span class="r4-step-num num" aria-hidden="true">01</span><div><h4 class="font-bold">Compártenos tu proyecto</h4><p class="text-muted">Envíanos tus documentos o cuéntanos los detalles de tu evento.</p></div></li>
+          <li><span class="r4-step-num num" aria-hidden="true">02</span><div><h4 class="font-bold">Recibe una propuesta personalizada</h4><p class="text-muted">Evaluamos tus necesidades y te presentamos una cotización con el alcance, plazo y valor del servicio.</p></div></li>
           <li><span class="r4-step-num num" aria-hidden="true">03</span><div><h4 class="font-bold">Nos encargamos del resto</h4><p class="text-muted">Una vez confirmada la contratación, nuestro equipo coordina la ejecución del servicio.</p></div></li>
         </ol>
-        <p class="mt-6 inline-flex items-start gap-2"><svg class="icon icon-20 mt-0.5 shrink-0 text-link" aria-hidden="true"><use href="#i-shield-check"/></svg>Confidencialidad en el manejo de su información.</p>
+        <p class="mt-6 inline-flex items-start gap-2"><svg class="icon icon-20 mt-0.5 shrink-0 text-link" aria-hidden="true"><use href="#i-shield-check"/></svg>Confidencialidad en el manejo de tu información.</p>
         <div class="mt-5"><a class="btn btn-secondary" href="https://wa.me/593990000000?text=Hola%2C%20quisiera%20cotizar%20un%20servicio%20de%20Bridge%20Traducciones" target="_blank" rel="noopener"><svg class="icon icon-20" aria-hidden="true"><use href="#i-message-circle"/></svg>Contactar por WhatsApp<span class="sr-only"> (abre una pestaña nueva)</span></a></div>
       </div>
     </div>

@@ -147,3 +147,4 @@ The calls the agent took alone:
 ## 6. Spec change log
 
 - `2026-12-10` — created from the R5 design record (owner scope 2026-12-10).
+- `2026-12-10` — §3.1 pair param, §3.3 row targets (R3 notarisation model), §3.4 card stretch, §4 T6/T9/T10/T11 updated to what was built; §5 filled (notes, C3, review).

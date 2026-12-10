@@ -84,7 +84,8 @@ Full list (one row per ticket):
 | `BRG-81` | Task | Evidence-led visual remaster R2: home and certified translation | 2026-10-21 owner request; remaster round 2 |
 | `BRG-84` | Task | Remaster R3: rhythm, client changes and the remaining pages | 2026-11-05 owner and client review; remaster round 3 |
 | `BRG-86` | Task | Remaster R4: client mockup, Nosotros, Blog and FAQ out | 2026-12-09 client mockup relayed by the owner; remaster round 4 |
-| `BRG-87` | Task | Retire Blog and FAQ from the system | 2026-12-09 owner decision (client does not want them) |
+| `BRG-87` | Task | Retire the Blog from the system (Faq stays) | 2026-12-09 owner decision; re-scoped 2026-12-10 (FAQs return per service in BRG-89) |
+| `BRG-89` | Task | Remaster R5: space, emphasis, tú voice and per-service FAQ | 2026-12-10 owner review of the R4 artifact; remaster round 5 |
 
 ## Historical keys that are not reused
 

@@ -62,6 +62,7 @@
    a document is portrait-ish, do not stretch it across 1200px */
 @media (min-width: 64rem) and (prefers-reduced-motion: no-preference) {
   .ba[data-ready] { display: grid; grid-template-columns: 5fr 7fr; column-gap: 4rem; align-items: start; }
-  .ba[data-ready] .ba-side { position: sticky; top: 2rem; }
+  /* sticky only when the side column fits the viewport (BRG-89 review) */
+  @media (min-height: 40rem) { .ba[data-ready] .ba-side { position: sticky; top: 2rem; } }
   .ba[data-ready] .ba-stage { margin-top: 0; }
 }

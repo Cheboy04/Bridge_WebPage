@@ -137,6 +137,11 @@ The calls the agent took alone:
 | T11 | change the ProfessionalService type | red |
 | T12 | put back "Conozca Bridge" | red |
 
+- **Independent review** (one agent pass over `d23ce1c..HEAD`, verdict approve, no critical or high findings):
+  - Fixed: the FAQ JSON-LD decodes HTML entities and drops the space a stripped inline tag leaves before punctuation; `<summary>` may carry attributes; a page with `data-r5-faq` and no readable items fails the build.
+  - Fixed: the before/after side column (579 px) sticks only from 40rem of viewport height; at 1366×600 it stays in the flow.
+  - Kept: "90 días [plazo por confirmar]" in the Contacto FAQ is the placeholder the quote forms have carried since R3 (D7.1 period OPEN); changing one copy alone would split them.
+  - Kept: the `data-faq` mention in the `faq-accordion` comment (the build matches `<details`, not the word).
 - **Superseded tests (§3.8):** R1 browser handle label "Desliza"; R2 story adds `questions`, no crossed word, browser decoration list; R3 T11, T16, T17; R4 T3, T5, T8, T12. Each edit cites BRG-89 §3.8.
 
 ## 6. Spec change log
